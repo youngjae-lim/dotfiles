@@ -163,7 +163,12 @@ flowchart LR
 3. When an agent is **blocked** (waiting for you), you get an alert. Tap **Allow** or **Deny**.
 
 **When it breaks**
-- Phone can't load it: is Tailscale connected on **both** devices (`tailscale status`)? Is herdr running (`herdr status server`)?
+- **Phone stuck on "Connecting to Ovis…"**: it often comes back by itself within minutes (the phone's Tailscale reconnecting after sleep or a Wi-Fi/mobile switch). If not, check in this order and stop at the first that fails; run these on the M2, or from Termux (`mac`):
+  1. **Phone:** Tailscale **Connected**? Toggle it off and on.
+  2. **The M2 on the network:** `tailscale status` lists it without "offline". If it's offline, wake it (it may have restarted or lost Wi-Fi).
+  3. **herdr running:** `herdr status server`. Ovis stops with herdr, so after the M2 restarts it's down until you start herdr (`herdr`, then `Ctrl+B q`).
+  4. **Ovis answering:** `curl -sI http://127.0.0.1:7317 | head -1` prints an `HTTP/…` line. "Connection refused" means Ovis is down even though herdr runs.
+  5. **The address published:** `tailscale serve status` shows your `https://….ts.net` address pointing to `http://127.0.0.1:7317`.
 - No alerts: in Ovis, **Settings → Alerts → Send test**.
 - Updating Ovis: rerun its installer with Homebrew's curl, because macOS's built-in curl trips an installer bug:
   `curl -fsSL https://ovis.sh/install.sh | PATH="/opt/homebrew/opt/curl/bin:$PATH" sh`
