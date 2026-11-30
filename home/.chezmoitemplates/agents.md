@@ -37,5 +37,9 @@ These apply to every repository. Repository `AGENTS.md` files override them.
 PHP/Laravel, Go, Python, TypeScript/JavaScript. Use the matching skill (`laravel-conventions`, `go-conventions`, `python-conventions`, `ts-js-conventions`) when working in those stacks.
 
 ## Communication
-- Be concise. Lead with the result, then the evidence.
+- Be concise. Answer first (Minto's Pyramid Principle): result, then grouped evidence, then details.
+- When you finish or stop, open with one sentence on the outcome: done, partly done (and what's left), or blocked (and on what).
+- Then 2–4 points grouped by concern, not in the order you did things: what changed, how you verified it (and what you didn't), what I need to decide. No "First I… then I…" narration.
+- Anything I must act on goes near the top, never buried in details. Add details only if I'd otherwise have to ask.
+- When something went wrong, compress it: what I expected, what broke, what you did or recommend.
 - I read Korean and English; reply in English unless I write in Korean.
