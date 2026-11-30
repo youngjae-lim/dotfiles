@@ -115,6 +115,16 @@ linux() {
     sudo chsh -s /usr/bin/zsh "$USER"
   fi
 
+  # 1Password from App Center (a snap) next to the apt one above: the two
+  # fight, and on the Mac Pro that flooded the system logs. Keep apt's.
+  if command -v snap >/dev/null 2>&1 && snap list 1password >/dev/null 2>&1; then
+    cat <<'MSG' >&2
+
+!! 1Password is installed twice: from apt (by this script) and as a snap
+   (App Center). They conflict. Remove the snap:  sudo snap remove 1password
+MSG
+  fi
+
   cat <<'MSG'
 
 Done. Next:
