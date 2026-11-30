@@ -96,6 +96,7 @@ Three rules follow from this:
 | `home/dot_config/mise/config.toml` | `mise install` | `mise doctor` |
 | MCP servers in `agents.yaml` | Registers them with Claude Code, and removes ones you deleted | `claude mcp list` |
 | The keys in `run_onchange_after_17-gnome-keys.sh.tmpl` | On the Ubuntu spares only: GNOME workspace and window keys matching AeroSpace (no password; needs you logged in at the desktop) | `/usr/bin/gsettings get org.gnome.desktop.wm.keybindings switch-to-workspace-1` |
+| `run_onchange_after_18-log-caps.sh.tmpl` | On the Ubuntu spares only: caps the system journal at 500 MB and rotates rsyslog's logs at 500 MB, checked hourly (asks for your Ubuntu password) | `journalctl --disk-usage` |
 | `config/keyd/default.conf` | On the Ubuntu spares only: installs keyd if needed, copies the file to `/etc/keyd/default.conf` and restarts the service (asks for your Ubuntu password) | `systemctl status keyd` |
 | The font version in `run_onchange_after_15-nerd-font.sh.tmpl` | On the Ubuntu spares only: installs the JetBrainsMono Nerd Font (once, and again when the version changes; a failed download is retried on the next apply) | `fc-list \| grep -c 'JetBrainsMono NFM'` |
 

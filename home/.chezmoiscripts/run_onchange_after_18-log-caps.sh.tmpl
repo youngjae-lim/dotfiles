@@ -1,0 +1,44 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# Ubuntu spares: a safety net for the system logs (docs chapter 14), so a
+# program that spams them can't fill the SSD while a spare sits unattended
+# (on the Mac Pro, 1Password installed twice, as apt and as snap, did that).
+# Ubuntu keeps each message twice, in the systemd journal and in rsyslog's
+# /var/log/syslog, so both get a cap:
+#   journal  at most 500 MB in all     (a separate settings file)
+#   rsyslog  a log rotates at 500 MB   (maxsize, added to Ubuntu's file once)
+#            checked hourly, not daily (a separate settings file)
+# Asks for your Ubuntu password, only when this script changes. On the M2
+# this renders empty.
+set -euo pipefail
+
+echo "chezmoi: capping the system logs at 500 MB (asks for your Ubuntu password)"
+
+# 1. The journal. systemd reads drop-in files in journald.conf.d, which
+#    Ubuntu's updates never touch.
+sudo install -d -m 755 /etc/systemd/journald.conf.d
+printf '[Journal]\nSystemMaxUse=500M\n' |
+	sudo tee /etc/systemd/journald.conf.d/size.conf >/dev/null
+sudo systemctl restart systemd-journald
+
+# 2. rsyslog: `maxsize 500M` after each `rotate N` line of its logrotate file.
+#    logrotate has no drop-in for this, so it edits Ubuntu's file, once (a
+#    rerun finds maxsize already there). If an rsyslog update ever asks
+#    whether to keep your version of /etc/logrotate.d/rsyslog, keep it.
+f=/etc/logrotate.d/rsyslog
+if [[ -f $f ]] && ! grep -q maxsize "$f"; then
+	sudo sed -i 's/^\(\s*\)rotate \([0-9]*\)$/&\n\1maxsize 500M/' "$f"
+fi
+
+# 3. Check sizes hourly (Ubuntu's timer runs daily, too late for a log
+#    growing gigabytes a day). Empty OnCalendar= clears Ubuntu's daily one.
+if systemctl cat logrotate.timer >/dev/null 2>&1; then
+	sudo install -d -m 755 /etc/systemd/system/logrotate.timer.d
+	printf '[Timer]\nOnCalendar=\nOnCalendar=hourly\nRandomizedDelaySec=0\nAccuracySec=1min\n' |
+		sudo tee /etc/systemd/system/logrotate.timer.d/hourly.conf >/dev/null
+	sudo systemctl daemon-reload
+	sudo systemctl restart logrotate.timer
+fi
+
+echo "chezmoi: logs capped: journal 500 MB, rsyslog rotates at 500 MB, checked hourly"
+{{- end }}

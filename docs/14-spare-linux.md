@@ -173,6 +173,24 @@ GNOME has no tiling like AeroSpace, but the spares get **the same workspace keys
 
 The script asks nothing (no password), and runs on the next `chezmoi apply` **at the desktop** (over SSH with nobody logged in, it waits, showing ` R .chezmoiscripts/17-gnome-keys.sh`). The first time, log out and back in once so Auto Move Windows starts.
 
+## Logs: a size cap
+
+A program that keeps failing can write the same message to the system logs many times a second. On a spare nobody watches, that can fill the SSD in days and wear it out. (On the Mac Pro, 1Password installed twice, from apt and as a snap from App Center, did exactly that.) So a Linux-only script (`run_onchange_after_18-log-caps.sh.tmpl`) caps both places Ubuntu keeps logs:
+
+- **The system journal:** at most **500 MB** in all (`/etc/systemd/journald.conf.d/size.conf`).
+- **`/var/log/syslog` and friends** (rsyslog): a log is rotated once it passes **500 MB** (`maxsize` in `/etc/logrotate.d/rsyslog`), checked **hourly** instead of daily (`/etc/systemd/system/logrotate.timer.d/hourly.conf`).
+
+It asks for your Ubuntu password, only the first time (and when the script changes). The cap is a safety net, not a fix: if logs grow fast, find what's writing them (below).
+
+**Checking:**
+
+```sh
+journalctl --disk-usage                        # the journal's size
+sudo du -sh /var/log/* | sort -h | tail -5     # the biggest logs
+systemctl list-timers logrotate.timer --no-pager   # next rotation within the hour
+sudo tail -n 30 /var/log/syslog                # what keeps repeating?
+```
+
 ## Notes on a spare
 
 The `notes` command is there, but your notes aren't: clone them once with `gh repo clone notes ~/Notes`, then `notes sync` when you sit down and `notes save` before you leave ([chapter 12](12-notes.md#notes-on-an-ubuntu-spare)).
@@ -210,6 +228,8 @@ You don't have to remember to test on a spare: the GitHub check now also applies
 - **Can't type on the mini after a restart or logging out** (Deskflow): you're at the login screen, where Deskflow doesn't run yet. Log in with the Screen Keyboard (accessibility icon, top right), or turn on Automatic Login: see "But not at the login screen" above.
 - **Deskflow doesn't open by itself after logging in** on the mini: it only does if the client was running when it last closed. Open Deskflow, press **Start** once, and it will from then on. If it still doesn't, check `ls ~/.config/autostart` lists `deskflow.desktop`; if not, `chezmoi apply`.
 - **The mouse lags or stutters on the mini** (Deskflow): see "Things to know" above: the M2's pointer speed, the home-network address, and an Ethernet cable on the M2.
+- **Logs growing fast, or the disk filling up:** `sudo tail -n 30 /var/log/syslog` shows what's repeating; fix that program (the caps above only limit the damage). If an rsyslog update asks whether to keep your version of `/etc/logrotate.d/rsyslog`, keep it (it holds the `maxsize` line).
+- **1Password installed twice** (apt and snap): the two conflict, and the snap's errors flooded the Mac Pro's logs. Keep the apt one, which `install.sh` installs: `sudo snap remove 1password`. `install.sh` warns if it finds both. Don't install 1Password from App Center.
 - **Caps Lock does nothing special** (no Esc, no arrows): check `systemctl is-active keyd` says `active`, then `sudo systemctl restart keyd` (keyd reads its mapping only when it starts). If `chezmoi status` shows ` R .chezmoiscripts/16-keyd.sh`, run `chezmoi apply` to finish the setup.
 - **`sudo: 'keyd': command not found`**: on Ubuntu the command is `keyd.rvaiya`.
 - **Icons show as boxes** (little squares with codes like `F4 60`, in Neovim's file tree, `eza`, `lf` or the prompt): the terminal isn't using the Nerd Font. Pick **JetBrainsMono Nerd Font Mono** in its preferences (step 5 of "Then, once"). If it isn't in the list, check `fc-list | grep -c 'JetBrainsMono NFM'` prints a number above 0; if not, run `chezmoi apply` (the font downloads then; if you were offline, `chezmoi status` shows ` R .chezmoiscripts/15-nerd-font.sh` until an apply succeeds).
