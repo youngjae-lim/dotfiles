@@ -28,7 +28,7 @@ tt                            # pick a project → new workspace
 
 # Feature work
 wt feat/export-csv            # worktree + Claude in a new workspace
-# > "Add CSV export to /todos. Plan first."   (Shift+Tab for plan mode)
+# > "Add CSV export to /todos. Plan first."   (plan skill; Shift+Tab for plan mode)
 # > "Looks good, implement it. Done = go test ./... passes."
 # …meanwhile, in another workspace…
 wt fix/flaky-test copilot     # second agent, second branch

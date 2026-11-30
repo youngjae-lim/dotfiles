@@ -9,7 +9,7 @@ description: Write a Conventional Commits message for staged changes and commit.
    If nothing is staged, show `git diff --stat` and ask what to stage. Never `git add -A` blindly.
 2. Check the staged diff for secrets (`.env`, keys, tokens). If any, stop and warn.
 3. Write the message:
-   - Subject: `<type>(<optional scope>): <imperative summary>`, ≤72 chars, no trailing period.
+   - Subject: `<type>(<optional scope>): <imperative summary>`, ≤72 chars, no trailing period. The summary is the point of the commit: the change in behaviour, not the mechanics (`fix(auth): keep users signed in when the token expires`, not `fix(auth): update auth.ts`).
    - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
    - Breaking change: `feat!:` and a `BREAKING CHANGE:` footer.
    - Body (optional, wrapped at 72): *why* the change was made, not a restatement of the diff.

@@ -166,6 +166,9 @@ A request on GitHub to merge a branch, where the changes can be reviewed (and CI
 ### Push
 Send your commits to GitHub.
 
+### Pyramid Principle
+A way of writing from Barbara Minto: put the answer first, then the few reasons that support it, then the details. The agents use it for their reports, plans, commits, PRs and reviews, so the first line tells you what you need to know. ([Chapter 5](05-ai-agents.md))
+
 ### rclone
 A command-line program that copies and syncs files to cloud storage, and can encrypt them on the way. `drive-backup` is a small wrapper around it. ([Chapter 13](13-drive-backup.md))
 

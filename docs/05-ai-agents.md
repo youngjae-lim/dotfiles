@@ -23,12 +23,12 @@ Everything below is set up once, in this repo, and given to every agent:
 | Shared thing | Where it's written | What it does |
 |---|---|---|
 | **Instructions** | `home/.chezmoitemplates/agents.md` | "Who I am, how I work": Herd for PHP, conventional commits, ask before pushing… Its first lines differ by computer: on the Ubuntu spares, agents are told they're on Ubuntu, with no PHP or databases |
-| **Skills** | `home/dot_agents/skills/*/SKILL.md` | Step-by-step playbooks the agent loads **only when relevant**: `commit`, `code-review`, `pr-description`, `tdd`, `laravel-conventions`, `go-conventions`, `python-conventions`, `ts-js-conventions`, `notes-markdown`, `herdr`, plus 20 design and animation skills from Emil Kowalski (below) |
+| **Skills** | `home/dot_agents/skills/*/SKILL.md` | Step-by-step playbooks the agent loads **only when relevant**: `plan`, `commit`, `code-review`, `pr-description`, `tdd`, `laravel-conventions`, `go-conventions`, `python-conventions`, `ts-js-conventions`, `notes-markdown`, `herdr`, plus 20 design and animation skills from Emil Kowalski (below) |
 | **Permissions** | `home/.chezmoidata/agents.yaml` | What runs without asking, what always asks, what's never allowed |
 | **Secret paths** | same `agents.yaml` | Files agents may never read or write |
 | **MCP servers** | same `agents.yaml` | Extra tools: `context7` (up-to-date library docs) and `time` (the current time in your timezone) |
 
-> **Skill**: a short instruction file an agent reads when the task matches, like a recipe card. **MCP** (Model Context Protocol): a standard way to plug extra tools into an agent. An **MCP server** is one such tool; it's either a web address (`http`) or a small program the agent starts on your computer (`stdio`).
+> **Skill**: a short instruction file an agent reads when the task matches, like a recipe card. The writing skills (`plan`, `commit`, `pr-description`, `code-review`) and the global instructions follow the **Pyramid Principle**: the answer comes first, then the reasons. **MCP** (Model Context Protocol): a standard way to plug extra tools into an agent. An **MCP server** is one such tool; it's either a web address (`http`) or a small program the agent starts on your computer (`stdio`).
 
 ### Design skills from Emil Kowalski
 
@@ -123,7 +123,7 @@ It prints a "Blocked…" message and `exit=2`, the code that tells Claude to sto
 1. **Start in the project folder.** The agent sees that folder.
 2. **Say what "done" looks like.** "Add a `DELETE /todos/{id}` endpoint with a test. Done = `go test ./...` passes."
 3. **Point at files** with `@`: "Look at @handlers/todos.go".
-4. **Ask for a plan first on big tasks.** "Plan it, don't code yet." In Claude, `Shift+Tab` switches to plan mode.
+4. **Ask for a plan first on big tasks.** "Plan it, don't code yet." In Claude, `Shift+Tab` switches to plan mode. The `plan` skill makes the agent open with its recommendation, then the reasons, steps and risks.
 5. **Review before you commit.** Ask it to "review my changes" (uses the `code-review` skill), then "commit this" (uses the `commit` skill).
 6. **Keep sessions short.** When a task is done, run `/clear` and start fresh. Long chats get confused.
 
