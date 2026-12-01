@@ -7,15 +7,25 @@ function source_file() {
   [ -f ${SHELL_PLUGIN_DIR}/$1 ] && source ${SHELL_PLUGIN_DIR}/$1
 }
 
-# Function to source or load a plugin
+# Load a plugin, downloading it first if it's missing. It loads in the same
+# shell that downloads it: otherwise the first shell on a new machine runs
+# without the plugins and saves a completion cache that lacks them, and
+# later shells fail (zsh-autocomplete's ↑: "command not found:
+# _autocomplete__history_lines").
 function shell_plug() {
-  PLUGIN_NAME=$(echo $1 | cut -d "/" -f 2)
-  if [[ -d ${SHELL_PLUGIN_DIR}/${PLUGIN_NAME} ]]; then
-    source_file ${PLUGIN_NAME}/${PLUGIN_NAME}.plugin.zsh || \
-    source_file ${PLUGIN_NAME}/${PLUGIN_NAME}.zsh
-  else
-    git clone "https://github.com/${1}.git" ${SHELL_PLUGIN_DIR}/${PLUGIN_NAME}
+  local name=${1##*/}
+  local dir=${SHELL_PLUGIN_DIR}/${name}
+  if [[ ! -d $dir ]]; then
+    # Into a temporary folder first, so an interrupted download leaves
+    # nothing behind (a half-downloaded plugin would never load).
+    rm -rf "$dir.tmp"
+    if ! git clone --quiet "https://github.com/${1}.git" "$dir.tmp"; then
+      rm -rf "$dir.tmp"
+      return 1
+    fi
+    mv "$dir.tmp" "$dir"
   fi
+  source_file ${name}/${name}.plugin.zsh || source_file ${name}/${name}.zsh
 }
 
 function shell_upgrade() {
