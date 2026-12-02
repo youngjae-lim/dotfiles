@@ -160,4 +160,17 @@ flowchart TD
 
 **Vi mode.** Your shell uses Vim keys. `[I]` in the prompt means insert mode, `[N]` normal mode. Press `Esc` then `v` to edit a long command (or an agent prompt) in Neovim.
 
+**Arrows and Tab** (the zsh-autocomplete plugin): suggestions appear as you type.
+
+| Key | Does |
+|---|---|
+| `↑` | Opens the **history menu**: past commands matching what you've typed so far (type `git`, then `↑`). In a multi-line command it moves the cursor up |
+| `↓` | Opens the **completion menu**: files, commands or options for the current word. In a multi-line command it moves the cursor down |
+| `Tab` / `Shift+Tab` | Insert the top suggestion / expand the current word |
+| In a menu | Arrows move, `Enter` takes the item, `Ctrl+S` / `Ctrl+R` search the list, `Ctrl+C` leaves without changing anything |
+
+In normal mode (`[N]`), `k` and `j` do what `↑` and `↓` do.
+
+**Plugins download themselves.** `plugins.zsh` downloads any plugin it doesn't find (into `$SHELL_PLUGIN_DIR`) the first time a shell starts on a new machine, and loads it straight away; `shell_upgrade` updates them all. If `↑` ever prints `command not found: _autocomplete__history_lines` (as on the Mac Pro after its reinstall, before this was fixed), the completion cache was saved without the plugin: `rm -f ~/.zcompdump* ~/.cache/zsh/compdump*`, then `exec zsh`.
+
 Next: [AI agents →](05-ai-agents.md)
