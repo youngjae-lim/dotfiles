@@ -171,6 +171,6 @@ flowchart TD
 
 In normal mode (`[N]`), `k` and `j` do what `↑` and `↓` do.
 
-**Plugins download themselves.** `plugins.zsh` downloads any plugin it doesn't find (into `$SHELL_PLUGIN_DIR`) the first time a shell starts on a new machine, and loads it straight away; `shell_upgrade` updates them all. If `↑` ever prints `command not found: _autocomplete__history_lines` (as on the Mac Pro after its reinstall, before this was fixed), the completion cache was saved without the plugin: `rm -f ~/.zcompdump* ~/.cache/zsh/compdump*`, then `exec zsh`.
+**Plugins download themselves.** `plugins.zsh` downloads any plugin it doesn't find (into `$SHELL_PLUGIN_DIR`) the first time a shell starts on a new machine, and loads it straight away; `shell_upgrade` updates them all. If `↑` ever prints `command not found: _autocomplete__history_lines`: on the Ubuntu spares that came from Ubuntu's own zsh settings starting the completion system before the plugin could, fixed by `skip_global_compinit=1` in `~/.zshenv` (the dotfiles set it; open a new terminal after `chezmoi update`). If it still happens, clear the completion cache: `rm -f ~/.zcompdump* ~/.cache/zsh/compdump*`, then `exec zsh`.
 
 Next: [AI agents →](05-ai-agents.md)
