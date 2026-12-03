@@ -1,8 +1,13 @@
 # Ghostty config. Keep this minimal so swapping terminals (e.g. Rex) is cheap;
 # multiplexing lives in herdr.
 theme = Catppuccin Mocha
+# Iosevka Charon Mono for text (trial, 2026-12). It has no Nerd Font icons,
+# so JetBrainsMono NFM stays second: Ghostty takes any glyph the first font
+# lacks (Neovim's file icons, the prompt's symbols) from the next. To go
+# back, delete the first line.
+font-family = Iosevka Charon Mono
 font-family = JetBrainsMono NFM
-font-size = 11
+font-size = 12
 adjust-cell-height = 10%
 
 window-padding-x = 6

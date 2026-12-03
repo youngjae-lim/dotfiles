@@ -89,5 +89,6 @@ if OS.mac?
   cask "stats"
   cask "dbeaver-community"
   cask "beekeeper-studio"
+  cask "font-iosevka-charon-mono" # the terminal font on the M2 (Ghostty; docs chapter 4)
   cask "deskflow/tap/deskflow" # one keyboard and mouse for the M2 and the Mac mini (docs chapter 14)
 end
