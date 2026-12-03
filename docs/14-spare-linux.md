@@ -51,7 +51,7 @@ It asks for your password, then, skipping anything already there:
 4. **Tailscale**, if it's missing.
 5. **Claude Code and Copilot CLI** with their own installers (they keep themselves updated).
 6. **The dotfiles:** `chezmoi init --apply` asks for your name and email once, then installs the Brewfile's shared part and the mise tools. **This is the slow part**: expect half an hour or more on these older machines.
-   The same apply installs the **JetBrainsMono Nerd Font**, the M2's terminal font, so icons can show.
+   The same apply installs the **JetBrainsMono Nerd Font** (also on the M2, where it supplies the terminal's icons), so icons can show.
 7. **zsh** becomes your login shell.
 
 Then, once:

@@ -51,7 +51,7 @@ flowchart TB
 **Try it.** Open Ghostty and run `claude`. Type a line, press `Shift+Enter`, type a second line, then press `Enter`. You just sent a two-line prompt.
 
 **When it breaks**
-- Fonts look wrong: the config uses `JetBrainsMono NFM`. Check it's installed: `/Applications/Ghostty.app/Contents/MacOS/ghostty +list-fonts | grep JetBrains`.
+- Fonts look wrong: the config uses **Iosevka Charon Mono** for text (from the Brewfile) and **JetBrainsMono NFM** behind it for the icons Iosevka lacks. Check both are installed: `/Applications/Ghostty.app/Contents/MacOS/ghostty +list-fonts | grep -e 'Iosevka Charon' -e JetBrains`. To go back to JetBrains only, delete the `font-family = Iosevka Charon Mono` line in `home/dot_config/ghostty/config`.
 - Check the config for mistakes: `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config`.
 
 ## herdr: where your agents live
