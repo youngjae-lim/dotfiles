@@ -18,7 +18,7 @@ AEROSPACE (M2; Alt = Option = right Cmd) SHELL
   Alt+<letter> go     +Shift send there  wt ls · wt rm <b> · wt prune · agents-init
   Alt+Tab back   Alt+/ tiles  Alt+, stack Esc v  edit command in nvim
   Alt+Enter new Ghostty  Alt+Shift+= even  updater   notes --help   dot
-  Alt+Shift+Enter full screen (never the green button)
+  Alt+Shift+Enter full screen (never the green button)  ↑↓ history · Ctrl+R fuzzy · Alt+↑ menu
   Alt+Shift+; then f  float ↔ tile    then r  reset layout
   Alt+Shift+H/J/K/L  swap with neighbour   red outline = focused window
 
