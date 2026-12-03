@@ -1,3 +1,9 @@
 # Managed by chezmoi. Read by every zsh (including non-interactive shells that
 # agents, editors and scripts spawn), so keep it fast and side-effect free.
 source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/env.zsh"
+
+# Ubuntu's /etc/zsh/zshrc starts zsh's completion system (compinit) before
+# ~/.zshrc runs, which breaks zsh-autocomplete: ↑ then prints "command not
+# found: _autocomplete__history_lines". The plugin loads it itself. (macOS
+# doesn't do this, so the line only matters on the Ubuntu spares.)
+skip_global_compinit=1
