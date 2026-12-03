@@ -160,17 +160,20 @@ flowchart TD
 
 **Vi mode.** Your shell uses Vim keys. `[I]` in the prompt means insert mode, `[N]` normal mode. Press `Esc` then `v` to edit a long command (or an agent prompt) in Neovim.
 
-**Arrows and Tab** (the zsh-autocomplete plugin): suggestions appear as you type.
+**Arrows, Tab and Ctrl+R**: suggestions appear as you type (zsh-autocomplete below the line, zsh-autosuggestions in grey after the cursor).
 
 | Key | Does |
 |---|---|
-| `↑` | Opens the **history menu**: past commands matching what you've typed so far (type `git`, then `↑`). In a multi-line command it moves the cursor up |
-| `↓` | Opens the **completion menu**: files, commands or options for the current word. In a multi-line command it moves the cursor down |
-| `Tab` / `Shift+Tab` | Insert the top suggestion / expand the current word |
+| `↑` / `↓` | Step through past commands **containing what you've typed**, in place, with the match highlighted (type `git`, then `↑`). On an empty line: plain previous / next command. In a multi-line command they move the cursor |
+| `→` | Accept the grey suggestion |
+| `Tab` / `Shift+Tab` | Insert the top completion / expand the current word |
+| `Alt+↑` | The **history menu**: a list of matching past commands to pick from |
+| `Alt+↓` | The **completion menu**: files, commands or options for the current word |
+| `Ctrl+R` | **Fuzzy search** of the whole history (fzf): type fragments in any order (`deploy prod`), `Enter` puts the command on the line |
 | In a menu | Arrows move, `Enter` takes the item, `Ctrl+S` / `Ctrl+R` search the list, `Ctrl+C` leaves without changing anything |
 
-In normal mode (`[N]`), `k` and `j` do what `↑` and `↓` do.
+In normal mode (`[N]`), `k` and `j` do what `↑` and `↓` do. Where these are set: the end of `plugins.zsh`.
 
-**Plugins download themselves.** `plugins.zsh` downloads any plugin it doesn't find (into `$SHELL_PLUGIN_DIR`) the first time a shell starts on a new machine, and loads it straight away; `shell_upgrade` updates them all. If `↑` ever prints `command not found: _autocomplete__history_lines`: on the Ubuntu spares that came from Ubuntu's own zsh settings starting the completion system before the plugin could, fixed by `skip_global_compinit=1` in `~/.zshenv` (the dotfiles set it; open a new terminal after `chezmoi update`). If it still happens, clear the completion cache: `rm -f ~/.zcompdump* ~/.cache/zsh/compdump*`, then `exec zsh`.
+**Plugins download themselves.** `plugins.zsh` downloads any plugin it doesn't find (into `$SHELL_PLUGIN_DIR`) the first time a shell starts on a new machine, and loads it straight away; `shell_upgrade` updates them all. If the history menu (`Alt+↑`) ever prints `command not found: _autocomplete__history_lines`: on the Ubuntu spares that came from Ubuntu's own zsh settings starting the completion system before the plugin could, fixed by `skip_global_compinit=1` in `~/.zshenv` (the dotfiles set it; open a new terminal after `chezmoi update`). If it still happens, clear the completion cache: `rm -f ~/.zcompdump* ~/.cache/zsh/compdump*`, then `exec zsh`.
 
 Next: [AI agents →](05-ai-agents.md)

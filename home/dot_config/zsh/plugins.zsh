@@ -41,3 +41,30 @@ shell_plug zsh-users/zsh-autosuggestions          # history-based suggestions
 shell_plug zsh-users/zsh-syntax-highlighting      # command highlighting
 shell_plug hlissner/zsh-autopair                  # auto-pair brackets/quotes
 shell_plug zsh-users/zsh-history-substring-search # substring history search
+
+# Arrow keys, fish-style (docs chapter 4). ↑/↓ step through past commands
+# containing what's typed, in place; on an empty line, plain previous/next.
+# zsh-autocomplete's menus stay on Alt+↑ (history) and Alt+↓ (completion).
+# Must come after the plugins above: zsh-autocomplete binds the arrows itself.
+HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1   # each past command once
+if (( $+functions[history-substring-search-up] )); then  # skip if it failed to download
+  for keymap in viins vicmd; do
+    bindkey -M $keymap '^[[A' history-substring-search-up   # ↑ (both terminal modes)
+    bindkey -M $keymap '^[OA' history-substring-search-up
+    bindkey -M $keymap '^[[B' history-substring-search-down # ↓
+    bindkey -M $keymap '^[OB' history-substring-search-down
+  done
+  bindkey -M vicmd 'k' history-substring-search-up
+  bindkey -M vicmd 'j' history-substring-search-down
+  unset keymap
+fi
+
+# Ctrl+R: fuzzy search of the whole history with fzf (fragments in any order).
+# Only fzf's key bindings, not its Tab completion (zsh-autocomplete owns Tab),
+# and with its Ctrl+T and Alt+C turned off (Alt+C is a workspace key).
+if (( $+commands[fzf] )); then
+  () {
+    local f=${commands[fzf]:A:h:h}/shell/key-bindings.zsh
+    [[ -r $f ]] && FZF_CTRL_T_COMMAND= FZF_ALT_C_COMMAND= source $f
+  }
+fi
