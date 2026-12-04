@@ -29,7 +29,7 @@ flowchart LR
 | Caps Lock: tap = Esc, hold = Ctrl, Caps+h/j/k/l = arrows | ✓ (Karabiner) | ✓ (keyd, below) |
 | One keyboard and mouse (Deskflow) | ✓ shares its own | ✓ the Mac mini uses the M2's (below) |
 | Workspace keys: `Alt+T`, `Alt+B`… | ✓ (AeroSpace, tiling) | ✓ (GNOME, same keys, no tiling; below) |
-| AeroSpace, Karabiner, Hammerspoon, Ghostty settings, `launcher` | ✓ | — |
+| AeroSpace, Karabiner, Hammerspoon, Rex (and Ghostty until it retires), `launcher` | ✓ | — |
 | Postgres, MySQL, Docker, Herd (PHP), VS Code | ✓ | — |
 | Claude's "waiting on you" notifications | ✓ | — (quiet on Linux) |
 

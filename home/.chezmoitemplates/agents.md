@@ -5,7 +5,7 @@ These apply to every repository. Repository `AGENTS.md` files override them.
 ## Environment
 {{- if eq .chezmoi.os "darwin" }}
 - macOS (Apple Silicon), zsh with vi-mode, Homebrew at `/opt/homebrew`.
-- Terminal: Ghostty. Agents usually run inside **herdr** panes (`HERDR_ENV=1`); use the `herdr` skill only when asked to drive panes/agents.
+- Terminal: **Rex** (Superlogical; terminal and session server in one). Agents usually run inside Rex (`REX_BLOCK` is set); use the `rex` skill only when asked to drive sessions, tabs or panes. herdr and Ghostty are still installed as a fallback.
 - Runtimes come from **mise** (node, python, go). PHP comes from **Laravel Herd**. Respect `.tool-versions`, `.nvmrc`, `.python-version`, `mise.toml`.
 - Editors: Neovim (own config on built-in `vim.pack`, plugins in `config/nvim/lua/config/pack.lua`) and VS Code. `$EDITOR` is `nvim`.
 {{- else }}

@@ -23,7 +23,7 @@ Everything below is set up once, in this repo, and given to every agent:
 | Shared thing | Where it's written | What it does |
 |---|---|---|
 | **Instructions** | `home/.chezmoitemplates/agents.md` | "Who I am, how I work": Herd for PHP, conventional commits, ask before pushing… Its first lines differ by computer: on the Ubuntu spares, agents are told they're on Ubuntu, with no PHP or databases |
-| **Skills** | `home/dot_agents/skills/*/SKILL.md` | Step-by-step playbooks the agent loads **only when relevant**: `plan`, `commit`, `code-review`, `pr-description`, `tdd`, `laravel-conventions`, `go-conventions`, `python-conventions`, `ts-js-conventions`, `notes-markdown`, `herdr`, plus 20 design and animation skills from Emil Kowalski (below) |
+| **Skills** | `home/dot_agents/skills/*/SKILL.md` | Step-by-step playbooks the agent loads **only when relevant**: `plan`, `commit`, `code-review`, `pr-description`, `tdd`, `laravel-conventions`, `go-conventions`, `python-conventions`, `ts-js-conventions`, `notes-markdown`, `rex` and `herdr` (each written by its app), plus 20 design and animation skills from Emil Kowalski (below) |
 | **Permissions** | `home/.chezmoidata/agents.yaml` | What runs without asking, what always asks, what's never allowed |
 | **Secret paths** | same `agents.yaml` | Files agents may never read or write |
 | **MCP servers** | same `agents.yaml` | Extra tools: `context7` (up-to-date library docs) and `time` (the current time in your timezone) |

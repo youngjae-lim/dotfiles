@@ -7,11 +7,12 @@ Keep this open while you learn. Each block links to the chapter that explains it
 ## Every day
 
 ```
-HERDR  (Ctrl+B, let go, then…)           CLAUDE CODE
-  q detach     ? help      v / - split     Esc stop       Esc Esc rewind
-  h j k l move z zoom      x close pane    Shift+Tab mode @file mention
-  c new tab    n / p tabs  w workspaces    !cmd shell     /clear /compact
-  Shift+N new workspace    Alt+G lazygit   /skills /mcp /permissions /hooks
+REX, and HERDR on a spare (Ctrl+B, then…)       CLAUDE CODE
+  v / - split  h j k l move  z zoom             Esc stop       Esc Esc rewind
+  x close pane c new tab  n / p / 1-9 tabs      Shift+Tab mode @file mention
+  w sessions   ? or Space palette  r resize     !cmd shell     /clear /compact
+  Rex: Cmd+K sessions, Cmd+Q leaves it running  /skills /mcp /permissions /hooks
+  herdr: q detach  Shift+N  Alt+G lazygit
 
 AEROSPACE (M2; Alt = Option = right Cmd) SHELL
   Alt+H/J/K/L focus   +Shift move        wt <branch> [agent]   tt   ?? <question>
@@ -47,7 +48,7 @@ NEOVIM   (Space = leader; press it and wait for the key-hint popup)
   Typing: Enter accept menu · Tab accept Copilot · Ctrl+G next suggestion
 ```
 
-Chapters: [herdr](04-terminal.md#herdr-where-your-agents-live) · [Claude Code](05-ai-agents.md#keys-and-commands-worth-knowing) · [AeroSpace](09-desktop.md#aerospace-window-tiling) · [keyboard](09-desktop.md#karabiner-and-hammerspoon) · [shell](08-languages-and-tools.md#your-shell-shortcuts) · [wt](06-worktrees.md) · [Neovim](11-neovim.md#keys-youll-use)
+Chapters: [Rex](04-terminal.md#rex-the-window-and-your-sessions-the-m2) · [herdr](04-terminal.md#herdr-on-the-ubuntu-spares) · [Claude Code](05-ai-agents.md#keys-and-commands-worth-knowing) · [AeroSpace](09-desktop.md#aerospace-window-tiling) · [keyboard](09-desktop.md#karabiner-and-hammerspoon) · [shell](08-languages-and-tools.md#your-shell-shortcuts) · [wt](06-worktrees.md) · [Neovim](11-neovim.md#keys-youll-use)
 
 ## Changing your config
 
@@ -92,8 +93,8 @@ home/.chezmoitemplates/agents.md   instructions for all agents
 home/.chezmoidata/agents.yaml      permissions, secret paths, MCP servers (all agents)
 home/dot_agents/skills/            skills (all agents)
 home/dot_config/zsh/               shell
-home/dot_config/<app>/             most app configs (Ghostty, herdr, AeroSpace, mise…)
-config/nvim, config/vscode         editors (live links)
+home/dot_config/<app>/             most app configs (herdr, AeroSpace, mise…)
+config/nvim, config/rex, config/vscode   Neovim, Rex keys, VS Code (live links)
 Brewfile                           apps (installed when it changes; Mac-only ones inside if OS.mac?)
 scripts/check.sh                   run before every commit
 ```

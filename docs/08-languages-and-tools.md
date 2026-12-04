@@ -49,7 +49,7 @@ To change a **global** version, edit `home/dot_config/mise/config.toml` and run 
 |---|---|---|
 | **direnv** | Loads a folder's `.envrc` when you `cd` in | See [chapter 7](07-secrets.md#secrets-for-one-project-direnv) |
 | **delta** | Prettier diffs for `git diff` and `chezmoi diff`: colours and line numbers instead of `+`/`-` | Automatic. Red = removed, green = added ([how to read one](02-chezmoi-basics.md#reading-chezmoi-diff)). In a diff, `n`/`N` jump between files. |
-| **lazygit** | Git in a full-screen interface | `lazygit` (or `Ctrl+B` `Alt+G` in herdr). `space` stage, `c` commit, `P` push, `?` help. Great for reviewing what an agent changed. |
+| **lazygit** | Git in a full-screen interface | `lazygit` (in Rex, in a split: `Ctrl+B` `v`; in herdr, `Ctrl+B` `Alt+G`). `space` stage, `c` commit, `P` push, `?` help. Great for reviewing what an agent changed. |
 | **gitleaks** | Secret scanner | See [chapter 7](07-secrets.md#the-safety-net-gitleaks) |
 | **gh** | GitHub from the terminal | `gh pr create`, `gh pr checkout 12`, `gh run watch`. Agents use it too. |
 | **zoxide** | Smart `cd` that learns where you go | `z go-todos` jumps to the best match. |
@@ -65,7 +65,7 @@ To change a **global** version, edit `home/dot_config/mise/config.toml` and run 
 | `?? <question>` | Quick answer from Copilot; runs nothing. `?? find files bigger than 1GB` |
 | `wt <branch>` | Worktree + agent ([chapter 6](06-worktrees.md)) |
 | `agents-init` | Write an `AGENTS.md` for the current project ([chapter 5](05-ai-agents.md#project-level-instructions-agentsmd)) |
-| `tt` | Open a project as a herdr workspace |
+| `tt` | Open a project as a new Rex tab (a herdr workspace on a spare) |
 | `updater` | Menu to update dotfiles, Homebrew, mise, agent CLIs, herdr, zsh plugins (on the spares, Copilot updates through its own install script) |
 | `apps` | Pick a macOS app with fzf and open it (the M2 only) |
 | `notes …` / `nt`, `note`, `omn`, `ns`, `on`, `bs` | Your notes in `~/Notes` (`notes --help`, [chapter 12](12-notes.md)). Inside Neovim: `Space n` keys |

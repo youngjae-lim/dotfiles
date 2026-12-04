@@ -151,7 +151,7 @@ The "later" plugins are registered in the second list in `config/pack.lua` and l
 - **Leader groups:** `b` buffer, `c` code, `f` find, `g` git, `n` notes, `p` plugins, `q` quit/session, `s` search, `t` terminal, `u` toggle. Put a new key in the group it belongs to.
 - **Never use `Alt`:** AeroSpace takes every `Alt` key before Neovim sees it.
 - **Never use `Ctrl+H/J/K/L`:** with Caps Lock as Control, Karabiner turns them into arrow keys.
-- **`Ctrl+B` is herdr's** inside herdr. Neovim never receives it there.
+- **`Ctrl+B` is the prefix** in Rex and herdr, so Neovim doesn't receive it there. In Rex, `Ctrl+B Ctrl+B` sends one through.
 - **Always give a `desc`:** it appears in the key-hint popup and in `<leader>sk`.
 
 ## Changing things

@@ -100,7 +100,7 @@ Three rules follow from this:
 | `config/keyd/default.conf` | On the Ubuntu spares only: installs keyd if needed, copies the file to `/etc/keyd/default.conf` and restarts the service (asks for your Ubuntu password) | `systemctl status keyd` |
 | The font version in `run_onchange_after_15-nerd-font.sh.tmpl` | On the Ubuntu spares only: installs the JetBrainsMono Nerd Font (once, and again when the version changes; a failed download is retried on the next apply) | `fc-list \| grep -c 'JetBrainsMono NFM'` |
 
-The same script also connects Claude and Copilot to herdr ([chapter 4](04-terminal.md)).
+The same script also connects Claude and Copilot to herdr, and Claude to Rex (`rex skill setup`, [chapter 4](04-terminal.md)).
 
 **If a script fails, `apply` won't retry it by itself.** "Run on change" means "run once per version of the input". The scripts report failures but still finish "successfully" (so one problem doesn't stop the rest of `apply`), and chezmoi marks that version as done. Fix the problem, then run the command the error message prints, for example `brew bundle --file="$HOME/Dotfiles/Brewfile"`.
 

@@ -15,7 +15,7 @@ Read chapters 1 and 2 first; they explain the idea everything else rests on. Aft
 | 1 | [The big picture](01-big-picture.md) | What each tool does, and the one idea that makes the rest make sense | 10 min |
 | 2 | [chezmoi basics](02-chezmoi-basics.md) | How a change in `~/Dotfiles` reaches your home folder, and the everyday routine | 20 min |
 | 3 | [How files are made](03-how-files-are-made.md) | Templates, generated files and scripts: the parts that look like magic | 20 min |
-| 4 | [The terminal: Ghostty, herdr, zsh](04-terminal.md) | The window, the sessions that keep running, and your shell | 20 min |
+| 4 | [The terminal: Rex, zsh (and herdr on the spares)](04-terminal.md) | The window, the sessions that keep running, and your shell | 20 min |
 | 5 | [AI agents](05-ai-agents.md) | Claude, Copilot and Gemini: what they share, what they may do, and how that's kept safe | 25 min |
 | 6 | [Git worktrees and `wt`](06-worktrees.md) | Running several agents at once without them getting in each other's way | 15 min |
 | 7 | [Secrets](07-secrets.md) | Where passwords and tokens live, and how they stay out of git | 10 min |

@@ -52,7 +52,7 @@ Right now the file has no secrets in it, just its comment lines, so it's ready f
 **Removing a secret you no longer need (5 steps):**
 1. `cze ~/.config/zsh/secrets.zsh` and **delete** the `export …` line. Save; `cze` applies it.
 2. Check: `grep NAME ~/.config/zsh/secrets.zsh` prints nothing, and `git diff` shows one red line.
-3. Clear it from shells that already loaded it: `unset NAME`. New windows won't have it, but `exec zsh` does: an exported variable is part of the shell's *environment*, which the new zsh inherits. (herdr panes inherit herdr's environment, so they may keep it until `herdr server stop`.)
+3. Clear it from shells that already loaded it: `unset NAME`. New windows won't have it, but `exec zsh` does: an exported variable is part of the shell's *environment*, which the new zsh inherits. (Each new Rex pane starts a fresh zsh, so it won't have it. On a spare, herdr panes inherit herdr's environment, so they may keep it until `herdr server stop`.)
 4. Archive it in 1Password: `op item delete NAME --vault Dev --archive` (restorable from 1Password's Archive; leave off `--archive` to delete for good).
 5. Make sure nothing else uses it (`rg -l NAME ~/Projects ~/Dotfiles`), then `scripts/check.sh` and commit.
 
@@ -73,13 +73,13 @@ Only the `op://` reference was ever in git, never the value, so there's no histo
 With no secrets in the file (as now), chezmoi never asks.
 
 **Why only "once in a while".** After you approve, 1Password trusts that terminal for a while:
-- **Per terminal tab:** a new Ghostty tab or herdr pane asks again.
+- **Per terminal tab:** a new Rex tab (or herdr pane on a spare) asks again.
 - **It expires** after about 10 minutes of not using `op`, with a hard limit of about 12 hours.
 - **Locking 1Password** or the computer ends every session.
 
 **Making it ask less:**
 - **Accept it.** One tap means no secret ever sits in the repo, and nothing (AI agents included) can read your vault without you noticing.
-- **Target one file:** `chezmoi apply ~/.config/aerospace/aerospace.toml`, or `chezmoi diff ~/.config/ghostty/config`. chezmoi then usually only fills in the templates it needs.
+- **Target one file:** `chezmoi apply ~/.config/aerospace/aerospace.toml`, or `chezmoi diff ~/.config/git/config`. chezmoi then usually only fills in the templates it needs.
 - **Stay in one tab** for a session of dotfiles work.
 - **Don't** turn off 1Password's CLI integration or copy secrets into the repo: either removes the protection.
 
@@ -96,7 +96,7 @@ flowchart TD
     S["secrets.zsh<br/>export API_KEY=…"]:::source --> Z["your zsh<br/>(has API_KEY)"]:::step
     Z --> N["nvim"]:::output
     Z --> A["claude / copilot / gemini<br/>(has API_KEY)"]:::warn
-    Z --> H["herdr<br/>(has API_KEY)"]:::step
+    Z --> H["herdr, on a spare<br/>(has API_KEY)"]:::step
     H --> P["every herdr pane<br/>(has API_KEY)"]:::warn
     Z --> E["exec zsh<br/>(still has API_KEY)"]:::warn
     classDef source fill:#dbeafe,stroke:#1d4ed8,color:#0b1b3f
@@ -112,7 +112,7 @@ Every box under your shell got its own copy. `unset API_KEY` removes it from *th
 | Who | Can see your shell's secrets? | Why |
 |---|---|---|
 | Programs you start from that shell, **including AI agents** | **Yes** | They inherit the environment. An agent running `env` sees everything. The guard hook stops agents reading `secrets.zsh`, but it can't take away what they inherited. |
-| herdr panes | **Yes**, until `herdr server stop` | Panes inherit herdr's environment, from whichever shell started herdr. |
+| herdr panes (on a spare) | **Yes**, until `herdr server stop` | Panes inherit herdr's environment, from whichever shell started herdr. (Rex on the M2 is started by its app, not your shell: each Rex pane's zsh reads `secrets.zsh` for itself.) |
 | Tools that print or log their environment (some crash reports, debug modes) | Sometimes | Whatever they log can end up in a file or a bug report. |
 | Anyone watching your screen when you run `env` | Yes | Avoid `env` / `printenv` while screen-sharing. |
 | Other user accounts on the computer, other people on your network | **No** | Only programs running as *you* can read your programs' environments. |
