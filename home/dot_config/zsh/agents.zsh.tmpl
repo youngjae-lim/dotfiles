@@ -73,6 +73,7 @@ _wt_rm() {
   else
     echo "wt: kept branch $branch (not merged; delete it with: git branch -D $branch)"
   fi
+  [[ -z ${REX_BLOCK:-} ]] || echo "wt: close its Rex tab if one is still open"
   [[ ${HERDR_ENV:-} != 1 ]] || echo "wt: close its herdr workspace if one is still open"
 }
 
@@ -115,14 +116,36 @@ _wt_prune() {
     dir=${line%%$'\t'*} branch=${line#*$'\t'}
     git worktree remove "$dir" && git branch -D "$branch" >/dev/null && echo "wt: removed $branch"
   done
+  [[ -z ${REX_BLOCK:-} ]] || echo "wt: close the matching Rex tabs if they are still open"
   [[ ${HERDR_ENV:-} != 1 ]] || echo "wt: close the matching herdr workspaces if they are still open"
 }
 # --- end wt lifecycle --------------------------------------------------------
 
+# _wt_dir <branch> <base>: the worktree folder for <branch>, created as
+# ../<repo>--<branch> if the branch has none yet. Prints its path.
+_wt_dir() {
+  local branch=$1 base=$2 root dir existing
+  root=$(git rev-parse --show-toplevel)
+  existing=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '/^worktree /{w=substr($0,10)} $0=="branch "b{print w; exit}')
+  if [[ -n $existing ]]; then
+    print -r -- "$existing"
+    return
+  fi
+  dir="${root:h}/${root:t}--${branch//\//-}"
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    git worktree add "$dir" "$branch" >&2 || return
+  else
+    git worktree add -b "$branch" "$dir" "$base" >&2 || return
+  fi
+  print -r -- "$dir"
+}
+
 # wt <branch> [claude|copilot|gemini|none] [base-ref]
 # Create a git worktree for <branch> and start an agent in it.
+# Inside Rex: a new Rex tab named <branch> in ../<repo>--<branch>, agent
+#   running; when the agent exits, the tab stays as a shell.
 # Inside herdr: opens a new herdr worktree workspace and starts the agent there.
-# Outside herdr: creates ../<repo>--<branch> and starts the agent in this shell.
+# Elsewhere: creates ../<repo>--<branch> and starts the agent in this shell.
 # wt ls | wt rm <branch> [--force] | wt prune   (see the helpers above)
 wt() {
   case ${1:-} in
@@ -138,7 +161,15 @@ wt() {
   fi
   git rev-parse --show-toplevel >/dev/null 2>&1 || { echo "wt: not in a git repository"; return 1; }
 
-  if [[ $HERDR_ENV == 1 ]]; then
+  if [[ -n ${REX_BLOCK:-} ]]; then
+    local dir
+    dir=$(_wt_dir "$branch" "$base") || return
+    if [[ $kind == none ]]; then
+      rex window new "$branch" --cwd "$dir" >/dev/null
+    else
+      rex run --shell=none --cwd "$dir" --label "$branch" -- zsh -lic "$kind; exec zsh -l" >/dev/null
+    fi
+  elif [[ $HERDR_ENV == 1 ]]; then
     local out pane name
     out=$(herdr worktree create --cwd "$PWD" --branch "$branch" --base "$base" --label "$branch" --focus) || return
     pane=$(print -r -- "$out" | jq -r '.result.root_pane.pane_id // empty')
@@ -148,20 +179,8 @@ wt() {
     [[ $name == [a-z]* ]] || name="a-$name"
     herdr agent start "${name[1,32]}" --kind "$kind" --pane "$pane" >/dev/null
   else
-    local root dir existing
-    root=$(git rev-parse --show-toplevel)
-    existing=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '/^worktree /{w=substr($0,10)} $0=="branch "b{print w; exit}')
-    if [[ -n $existing ]]; then
-      cd "$existing" || return
-      [[ $kind == none ]] || $kind
-      return
-    fi
-    dir="${root:h}/${root:t}--${branch//\//-}"
-    if git show-ref --verify --quiet "refs/heads/$branch"; then
-      git worktree add "$dir" "$branch" || return
-    else
-      git worktree add -b "$branch" "$dir" "$base" || return
-    fi
+    local dir
+    dir=$(_wt_dir "$branch" "$base") || return
     cd "$dir" || return
     [[ $kind == none ]] || $kind
   fi

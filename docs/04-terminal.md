@@ -28,6 +28,7 @@ flowchart TB
 - **`Alt+Enter`** opens a new Rex window (AeroSpace runs `~/.local/bin/rex-new-window`). It asks the running Rex, which needs **Settings → General → Remote Control** on; without it, `Alt+Enter` only brings Rex forward.
 - **App settings** (theme, font, tab layout, Remote Control) live in macOS's settings for Rex, not in `init.lua`. The dotfiles keep them in `run_onchange_after_40-rex-settings.sh.tmpl` and write them back on a new Mac. Changed one in Rex and want to keep it: `defaults read com.superlogical.rex <name>`, then update the value in that script.
 - **Notifications:** clicking an agent's "needs you" notification brings Rex forward when the agent runs in Rex, Ghostty otherwise.
+- **`wt` and `tt` in Rex:** `wt <branch>` opens a new Rex tab named after the branch, in its worktree, with the agent running ([chapter 6](06-worktrees.md)); `tt` opens a picked project as a new tab. Both notice they're in Rex from the `REX_BLOCK` variable Rex sets in its terminals.
 
 Not on the Ubuntu spares: Rex has no Linux app yet.
 
