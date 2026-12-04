@@ -56,7 +56,7 @@ A saved snapshot of the repo with a message describing the change. **Conventiona
 Everything the agent currently has in mind: your messages, files it read, command output. It has a size limit; `/clear` and `/compact` free it up. ([Chapter 5](05-ai-agents.md))
 
 ### Detach
-Leave herdr without stopping anything; everything keeps running in the background. `Ctrl+B` then `q`. ([Chapter 4](04-terminal.md))
+Leave without stopping anything; everything keeps running in the background. In Rex, close the window or quit the app; in herdr (on a spare), `Ctrl+B` then `q`. ([Chapter 4](04-terminal.md))
 
 ### Deskflow
 Shares one computer's keyboard and mouse with others on the network: push the pointer off the edge of one screen and it continues on the next. The M2 shares its keyboard and mouse with the Mac mini, whose monitor sits to its right. ([Chapter 14](14-spare-linux.md#one-keyboard-and-mouse-deskflow))
@@ -89,7 +89,7 @@ Git's name for "where you are now": the commit your folder shows. In `git log`, 
 Your personal folder: `/Users/youngjaelim` on the M2, `/home/youngjae-lim` on the Ubuntu spares. `~/.zshrc` means "`.zshrc` in my home folder".
 
 ### Homebrew (`brew`)
-The usual way to install software on a Mac from the terminal. A **cask** is a Homebrew package that's a full app (Ghostty, Firefox) rather than a command-line tool. **Homebrew on Linux** is the same tool on the spare Ubuntu machines, in `/home/linuxbrew/.linuxbrew`; casks are Mac-only, so they sit inside the Brewfile's `if OS.mac?` block. ([Chapter 14](14-spare-linux.md))
+The usual way to install software on a Mac from the terminal. A **cask** is a Homebrew package that's a full app (Firefox, AeroSpace) rather than a command-line tool. **Homebrew on Linux** is the same tool on the spare Ubuntu machines, in `/home/linuxbrew/.linuxbrew`; casks are Mac-only, so they sit inside the Brewfile's `if OS.mac?` block. ([Chapter 14](14-spare-linux.md))
 
 ### Hook
 A small script that runs automatically at a fixed moment. Claude's hooks here run before every tool call (the secret guard) and when Claude needs you (the notification). Git also has hooks: the **pre-commit hook** runs gitleaks before each commit. ([Chapter 5](05-ai-agents.md#how-secrets-are-protected-three-layers))
@@ -137,7 +137,7 @@ The tool that installs and switches versions of node, python and go. ([Chapter 8
 A chezmoi file that updates *part* of a settings file an app also writes to, instead of replacing the whole thing. ([Chapter 3](03-how-files-are-made.md#merged-files-modify_))
 
 ### Multiplexer (terminal multiplexer)
-A program that holds many terminals in one window and keeps them running in the background. herdr is yours; tmux is the fallback. ([Chapter 4](04-terminal.md))
+A program that holds many terminals in one window and keeps them running in the background. Rex is yours on the M2, herdr on the Ubuntu spares; tmux is the old fallback. ([Chapter 4](04-terminal.md))
 
 ### NVIM_APPNAME
 An environment variable that tells Neovim which config folder to use (`~/.config/$NVIM_APPNAME`) and where to keep its data. Handy for trying a new config next to the current one; that's how the lean config was trialled (as `vl`) before replacing LazyVim. ([Chapter 11](11-neovim.md#trying-a-different-config-safely))
@@ -145,8 +145,8 @@ An environment variable that tells Neovim which config folder to use (`~/.config
 ### Origin, remote branch
 **origin** is git's name for the copy of the repo on GitHub. A **remote branch** like `origin/main` is your copy's record of where that branch is on GitHub, updated by `git pull` or `git fetch`. `git branch -r` lists them. ([Chapter 2](02-chezmoi-basics.md#cleaning-up-branches))
 
-### Pane, tab, workspace, session (herdr)
-A **pane** is one terminal. A **tab** is a layout of panes. A **workspace** is one project's set of tabs. The **session** is the background server holding them all. ([Chapter 4](04-terminal.md#words-you-need))
+### Pane, tab, session, workspace (Rex and herdr)
+A **pane** is one terminal. A **tab** is a layout of panes. In **Rex**, a **session** is a set of tabs (`Cmd+K` switches), and its `rex` command calls tabs *windows* and panes *blocks*. In **herdr**, a **workspace** is one project's set of tabs and the **session** is the background server holding them all. ([Chapter 4](04-terminal.md))
 
 ### PATH
 The list of folders the shell searches when you type a command. If the wrong version of something runs, PATH is usually why. ([Chapter 4](04-terminal.md#zsh-your-shell))
@@ -155,7 +155,7 @@ The list of folders the shell searches when you type a command. If the wrong ver
 Someone else's Lua code that adds a feature to Neovim. Listed in `config/nvim/lua/config/pack.lua` and installed by `vim.pack`. ([Chapter 11](11-neovim.md))
 
 ### Prefix key
-A key you press first, then let go, before a shortcut. herdr's is `Ctrl+B`; tmux's is `Ctrl+F`. ([Chapter 4](04-terminal.md))
+A key you press first, then let go, before a shortcut. Rex's (as set up here) and herdr's is `Ctrl+B`; tmux's is `Ctrl+F`. ([Chapter 4](04-terminal.md))
 
 ### Pull (`git pull`)
 Fetch the latest commits from GitHub and add them to the branch you're on. The opposite direction of a push.
@@ -171,6 +171,9 @@ A way of writing from Barbara Minto: put the answer first, then the few reasons 
 
 ### rclone
 A command-line program that copies and syncs files to cloud storage, and can encrypt them on the way. `drive-backup` is a small wrapper around it. ([Chapter 13](13-drive-backup.md))
+
+### Rex
+The M2's terminal and session server in one app, from Superlogical (Ghostty's creator); it replaced Ghostty and herdr there in December 2026. Keys in `config/rex/init.lua`, app settings in the settings script; `rex` is its command. ([Chapter 4](04-terminal.md#rex-the-window-and-your-sessions-the-m2))
 
 ### Repository (repo)
 A folder whose history git tracks. `~/Dotfiles` is one; so is each project in `~/Projects`.
@@ -203,7 +206,7 @@ Change which branch your folder shows. `git switch -c <name>` creates a new bran
 A file that points at another file, like a shortcut. `~/.config/nvim` is a symlink to `~/Dotfiles/config/nvim`, so there's only one real copy. ([Chapter 1](01-big-picture.md#three-ways-a-file-gets-to-your-home-folder))
 
 ### Tailscale
-A private network between your own devices (the M2, the Ubuntu spares, your phone), wherever they are. Your phone reaches Ovis and SSH on the M2 through it, the M2 reaches the spares, and nobody else can. ([Chapter 9](09-desktop.md#tailscale--ovis-your-agents-on-your-phone))
+A private network between your own devices (the M2, the Ubuntu spares, your phone), wherever they are. Your phone reaches SSH (and Ovis, for herdr) on the M2 through it, the M2 reaches the spares, and nobody else can. ([Chapter 9](09-desktop.md#tailscale--ovis-your-agents-on-your-phone))
 
 ### Tap (Homebrew)
 An extra source of Homebrew packages, published by someone other than Homebrew, like `FelixKratz/formulae`. Recent Homebrew refuses a tap's formulas until you trust it; the brew script trusts every tap listed in the Brewfile. ([Chapter 3](03-how-files-are-made.md#scripts-that-run-on-apply))
@@ -212,7 +215,7 @@ An extra source of Homebrew packages, published by someone other than Homebrew, 
 A file with blanks (`{{ … }}`) that chezmoi fills in when it applies. Names end in `.tmpl`. ([Chapter 3](03-how-files-are-made.md#templates))
 
 ### Terminal (terminal emulator)
-The app that shows the text window you type commands into. Yours is **Ghostty**. ([Chapter 4](04-terminal.md))
+The app that shows the text window you type commands into. Yours is **Rex** on the M2 (Ghostty before it) and Ubuntu's own terminal on the spares. ([Chapter 4](04-terminal.md))
 
 ### Termux
 A terminal app for Android, with Linux tools like `ssh`. Used to open the M2's terminal from your phone. ([Chapter 12](12-notes.md#editing-from-your-android-phone))
@@ -221,7 +224,7 @@ A terminal app for Android, with Linux tools like `ssh`. Used to open the M2's t
 A program that arranges windows side by side automatically. Yours is **AeroSpace**. ([Chapter 9](09-desktop.md))
 
 ### TOML
-Another settings-file format, made of `name = value` lines and `[sections]`. Ghostty, AeroSpace and mise use it.
+Another settings-file format, made of `name = value` lines and `[sections]`. AeroSpace, herdr and mise use it.
 
 ### Tree-sitter
 A fast parser that understands code structure; Neovim uses it for syntax colours and indentation. nvim-treesitter installs a parser per language. ([Chapter 11](11-neovim.md))

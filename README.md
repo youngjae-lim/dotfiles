@@ -6,15 +6,14 @@ My macOS setup, built for working with AI coding agents. Managed with [chezmoi](
 
 | Layer | Tool |
 |---|---|
-| Terminal | [Ghostty](https://ghostty.org) |
-| Agent runtime / multiplexer | [herdr](https://herdr.dev) (tmux as fallback) |
+| Terminal + multiplexer | [Rex](https://www.superlogical.com/rex/) on the Mac (Ghostty and tmux as fallback until they retire); Ubuntu's terminal + [herdr](https://herdr.dev) on the spares |
 | Agents | Claude Code, GitHub Copilot CLI, Gemini CLI, Copilot in VS Code |
 | Editors | Neovim (lean config on the built-in `vim.pack`, [docs](docs/11-neovim.md)) + VS Code |
 | Shell | zsh (vi-mode, hand-rolled prompt and plugin loader) |
 | Runtimes | [mise](https://mise.jdx.dev) (node, python, go) + Laravel Herd (PHP) |
 | Secrets | 1Password CLI via chezmoi templates |
 | Windows / keys | AeroSpace, Karabiner-Elements, Hammerspoon (Korean input indicator) |
-| Remote / phone | Tailscale + [Ovis](https://ovis.sh) on top of herdr |
+| Remote / phone | Tailscale + Termux (SSH); [Ovis](https://ovis.sh) for agents in herdr |
 
 ## Install (a new Mac)
 
@@ -46,11 +45,11 @@ updater           # fzf menu: brew, mise, agents, herdr, zsh plugins
   - Permissions and MCP servers come from [`home/.chezmoidata/agents.yaml`](home/.chezmoidata/agents.yaml), for Claude, Copilot, Gemini and VS Code. The default policy auto-approves file edits and safe local commands, asks before network or destructive actions, and never lets agents read secrets. Claude also gets a secret-guard hook and a macOS notification when it's waiting on you.
   - `scripts/check.sh` (and CI) verifies every agent's rendered config still matches `agents.yaml`.
   - Skills come from [`home/dot_agents/skills/`](home/dot_agents/skills) and are installed to `~/.agents/skills`. Copilot and Gemini read that folder directly; `~/.claude/skills` is a symlink to it.
-- `wt <branch> [claude|copilot|gemini]` creates a git worktree and starts an agent in it. Inside herdr, it opens the worktree as a new workspace. `wt ls`, `wt rm <branch>` and `wt prune` (removes merged, clean worktrees) clean up.
+- `wt <branch> [claude|copilot|gemini]` creates a git worktree and starts an agent in it. Inside Rex, it opens the worktree as a new tab; inside herdr, as a new workspace. `wt ls`, `wt rm <branch>` and `wt prune` (removes merged, clean worktrees) clean up.
 - `agents-init` writes an `AGENTS.md` + `CLAUDE.md` for the current repo, with its detected test/lint/format commands.
 - `?? <question>` gives a quick answer from Copilot without running any tools.
 - To write a long prompt in nvim, press `Esc` then `v` (or Ctrl-X Ctrl-E).
-- In Ghostty, Shift+Enter inserts a newline in agent prompts.
+- In Rex (and Ghostty), Shift+Enter inserts a newline in agent prompts.
 
 ### Secrets
 

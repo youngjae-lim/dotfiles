@@ -8,7 +8,7 @@ Everything in this chapter except the phone part is **on the M2 only**: the Ubun
 
 **What it is.** A **tiling window manager**: it arranges the windows on a screen side by side automatically, with no dragging or resizing by hand. It replaced yabai, skhd and sketchybar.
 
-**Why you have it.** Ghostty on one side and a browser or VS Code on the other, every time, without touching the mouse.
+**Why you have it.** Rex on one side and a browser or VS Code on the other, every time, without touching the mouse.
 
 **Words.** An AeroSpace **workspace** is like a macOS Space (a virtual desktop), but instant to switch to and named: `1`–`9`, `A`–`Z`. `Alt` is the `Option` key.
 
@@ -17,7 +17,7 @@ flowchart LR
     subgraph BIG["32-inch: the M2 (AeroSpace), workspace T"]
         direction TB
         T1["Claude"]:::output
-        T2["Ghostty"]:::output
+        T2["Rex"]:::output
     end
     subgraph SMALL["27-inch: the Mac mini (Ubuntu)"]
         direction LR
@@ -29,7 +29,7 @@ flowchart LR
     style SMALL fill:#f8fafc,stroke:#94a3b8,color:#1e293b
 ```
 
-The M2 drives the 32-inch, usually with its lid closed (it needs its charger for that), and shows **one** workspace at a time: here `T`, with Claude and Ghostty side by side. The 27-inch to its right belongs to the Mac mini, reached with the same keyboard and mouse through Deskflow ([chapter 14](14-spare-linux.md#one-keyboard-and-mouse-deskflow)); the mini has the same `Alt+letter` workspace keys.
+The M2 drives the 32-inch, usually with its lid closed (it needs its charger for that), and shows **one** workspace at a time: here `T`, with Claude and Rex side by side. The 27-inch to its right belongs to the Mac mini, reached with the same keyboard and mouse through Deskflow ([chapter 14](14-spare-linux.md#one-keyboard-and-mouse-deskflow)); the mini has the same `Alt+letter` workspace keys.
 
 **The 20% you'll use**
 
@@ -53,7 +53,7 @@ Workspaces are named with **letters you can remember**, and most apps open on th
 
 | Key | Mnemonic | Opens there automatically |
 |---|---|---|
-| **`T`** | **T**erminal | Claude desktop (open Ghostty here; it sits beside Claude) |
+| **`T`** | **T**erminal | Claude desktop (open Rex here; it sits beside Claude) |
 | **`C`** | **C**ode | VS Code |
 | **`D`** | **D**ata | DBeaver, Beekeeper Studio, Docker Desktop |
 | **`B`** | **B**rowser | Chrome **Personal** profile, Firefox |
@@ -73,7 +73,7 @@ Workspaces are named with **letters you can remember**, and most apps open on th
 
 **Wide or tall screens.** Your config sets `default-root-container-orientation = 'auto'`: on a wide monitor, windows sit side by side; on a tall (portrait) one, they **stack top and bottom**. `Alt+/` flips between side by side and stacked if you want the other arrangement.
 
-- **One Rex in the Dock.** `Alt+Enter` asks the running Rex for a new window (`rex do client.window.new`, which needs Rex's Remote Control setting on), so every terminal window belongs to one app. If Rex isn't running, it starts it. Opening a separate copy of the app each time, as `open -n` did, added a Dock icon per window. The first time, macOS asks whether AeroSpace may control Ghostty: allow it (System Settings → Privacy & Security → Automation, if you need to change it later).
+- **One Rex in the Dock.** `Alt+Enter` asks the running Rex for a new window (`rex do client.window.new`, which needs Rex's Remote Control setting on), so every terminal window belongs to one app. If Rex isn't running, it starts it.
 - **Rex has no automatic rule** on purpose (neither has Ghostty). `Alt+Enter` opens a new terminal *where you are*; with a rule, every new terminal would jump to `T`.
 - **Work and personal stay apart.** `W` holds everything for work (Work Chrome, Teams); `B` and `M` are personal. A Teams **call** opens in its own window on `W`; to take it full screen on the big monitor, send it to `Z` with `Alt+Shift+Z`, then move `Z` over with `Alt+Shift+Tab`.
 - **Chrome's two profiles** are told apart by the end of the window title: `(Work)` goes to `W`, everything else to `B`. Chrome sometimes sets the title a moment after the window appears, so a Work window occasionally lands on `B`: press `Alt+Shift+W`.
@@ -99,13 +99,13 @@ after-startup-command = [
 
 **Choosing a colour:** pale colours (like the soft green this started with, `0xff8fbf7f`) vanish against light-mode windows; deeper, saturated ones show on both light and dark. Some tried on 2026-11-19: `0xffe67e80` soft rose, `0xffff6b6b` coral, `0xfffb4934` gruvbox red, `0xfffe8019` gruvbox orange, `0xffd7263d` crimson (chosen, with width 12).
 
-**To change it:** try a value live first. `borders width=6.0` or `borders active_color=0xff7fafdf` changes the running border straight away without touching any file, like Ghostty's `Cmd+-`. Then make it permanent with `cze ~/.config/aerospace/aerospace.toml`.
+**To change it:** try a value live first. `borders width=6.0` or `borders active_color=0xff7fafdf` changes the running border straight away without touching any file, like `Cmd+-` in Rex. Then make it permanent with `cze ~/.config/aerospace/aerospace.toml`.
 
 **A permanent change needs an AeroSpace restart.** `after-startup-command` runs only when AeroSpace **starts**, so `aerospace reload-config` isn't enough: click the AeroSpace menu-bar icon → **Quit AeroSpace**, then `open -a AeroSpace`.
 
 **To remove it:** delete the `after-startup-command` lines (leave `after-startup-command = []`), and the `tap "FelixKratz/formulae"` and `brew "borders"` lines from the Brewfile; apply, restart AeroSpace, and `brew uninstall borders`.
 
-**Try it.** Open Ghostty and Firefox on workspace 1. They split the screen. Press `Alt+H` and `Alt+L` to switch between them, `Alt+Shift+L` to swap them, then `Alt+Shift+2` to send Firefox to workspace 2 and `Alt+2` to follow it.
+**Try it.** Open Rex and Firefox on workspace 1. They split the screen. Press `Alt+H` and `Alt+L` to switch between them, `Alt+Shift+L` to swap them, then `Alt+Shift+2` to send Firefox to workspace 2 and `Alt+2` to follow it.
 
 **Changing its settings:** `home/dot_config/aerospace/aerospace.toml` (lane 1). [Chapter 2](02-chezmoi-basics.md#worked-example-change-a-setting-end-to-end) walks through a full change using this file as the example.
 
@@ -132,13 +132,15 @@ after-startup-command = [
   | Right `Cmd` | Right `Option` (= `Alt`) | AeroSpace's `Alt` key under your right thumb |
   | `Ctrl+H/J/K/L` | Arrow keys | arrows on the home row, in every app |
 
-  Left `Cmd` is untouched, so `Cmd+C`, `Cmd+Tab` and friends work as usual. Ghostty sends `Option` to the terminal as `Alt` (`macos-option-as-alt = true` in its config), so `Alt` shortcuts in herdr and the shell work too. Because `Ctrl+H/J/K/L` turn into arrows before any app sees them, Neovim can't use those keys (or `Ctrl+K`), which is why its windows are switched with the arrow keys.
+  Left `Cmd` is untouched, so `Cmd+C`, `Cmd+Tab` and friends work as usual. Rex sends `Option` to the terminal as `Alt` (its default; Ghostty's `macos-option-as-alt = true` did the same), so `Alt` shortcuts in the shell and Neovim work too. Because `Ctrl+H/J/K/L` turn into arrows before any app sees them, Neovim can't use those keys (or `Ctrl+K`), which is why its windows are switched with the arrow keys.
   To see what Karabiner sends, open **Karabiner-EventViewer** and press keys: it shows them *after* remapping.
 
   On the Ubuntu spares, **keyd** gives you the Caps Lock part (tap = Esc, hold = Ctrl, Caps+h/j/k/l = arrows) ([chapter 14](14-spare-linux.md#keyboard-caps-lock-as-on-the-m2)).
 - **Hammerspoon** runs small Lua scripts that automate macOS. Yours shows a green bar while Korean input is active, and switches to English when you press `Esc` in Vim. Config: `home/dot_hammerspoon/` (lane 1). Reload it from its menu-bar icon → Reload Config.
 
 ## Tailscale + Ovis: your agents on your phone
+
+> **Changing in December 2026.** Ovis runs on top of **herdr**, and your agents on the M2 now run in **Rex**, so Ovis no longer sees them. Until you decide what replaces it (at stage 4 of the Rex move: keep herdr just for Ovis, an independent Android app for Rex, or Termux only), check on agents from your phone with **Termux over Tailscale**: `mac` to log in to the M2, then `rex ls` for your sessions and `rex capture` to read a terminal's screen. Everything below still describes Ovis for agents you start in herdr.
 
 **What they are.**
 - **Tailscale** creates a **private network** between your own devices (the M2, the Ubuntu spares, your phone), wherever they are. Nothing is exposed to the public internet.
@@ -173,6 +175,6 @@ flowchart LR
 - Updating Ovis: rerun its installer with Homebrew's curl, because macOS's built-in curl trips an installer bug:
   `curl -fsSL https://ovis.sh/install.sh | PATH="/opt/homebrew/opt/curl/bin:$PATH" sh`
 
-**Other phone apps.** herdr has an official phone app, and there are independent ones (Sherpr, Mussh…). They connect over SSH. The official one needs **herdr-core**, which comes with the Herdr *desktop* app, not the terminal version you use; it offers to install it when you connect, so decline. Ovis (agents) plus Termux (a full terminal, [chapter 12](12-notes.md#editing-from-your-android-phone)) already cover both jobs. If you try an independent app, give it its own SSH key so you can remove it alone.
+**Other phone apps.** herdr has an official phone app, and there are independent ones (Sherpr, Mussh…). They connect over SSH. The official one needs **herdr-core**, which comes with the Herdr *desktop* app, not the terminal version you use; it offers to install it when you connect, so decline. Ovis (agents in herdr) plus Termux (a full terminal, [chapter 12](12-notes.md#editing-from-your-android-phone)) cover both jobs for now; see the note at the top of this section for Rex. If you try an independent app, give it its own SSH key so you can remove it alone.
 
 Next: [A day with this setup →](10-daily-workflow.md)

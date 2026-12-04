@@ -146,7 +146,7 @@ The phone holds no GitHub or notes credentials: saving happens on the M2. So tho
 
 **The Ubuntu spares** are on Tailscale too, so Termux can reach them the same way (with their own address and key). Their notes are separate copies, though; see the next section.
 
-**Your agents too:** from the same SSH session, `herdr` attaches to your running agents session, the full terminal view next to what Ovis shows.
+**Your agents too:** from the same SSH session, `rex ls` lists your Rex sessions and `rex capture` prints what a terminal shows. (On a spare, `herdr` attaches to its agents session.)
 
 ## Notes on an Ubuntu spare
 

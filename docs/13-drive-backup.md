@@ -38,7 +38,7 @@ Paths are relative to the top of the drive, as `ls` shows them; put quotes aroun
 
 ## The routine
 
-- **The first run uploads everything**: for a big drive it takes days. Run it in a **herdr pane** so it survives closing Ghostty (detach with `Ctrl+B` then `q`). Keep the M2 on power and the drive connected. `Ctrl+C` is safe: the next run carries on where it stopped.
+- **The first run uploads everything**: for a big drive it takes days. Run it in a **Rex tab** so it survives closing the window (Rex keeps it running). Keep the M2 on power and the drive connected. `Ctrl+C` is safe: the next run carries on where it stopped.
 - **After that, run `drive-backup` whenever the drive changes**: after importing photos or scans, or about weekly if you use the drive a lot. Later runs send only what changed, so they take minutes.
 - **Every few months, `drive-backup check`.** It catches silent damage on either side.
 - **Anything added to the drive is only protected after the next run.**

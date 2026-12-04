@@ -109,7 +109,7 @@ The same thing as a table:
 | VS Code `mcp.json` | `agents.yaml` (`mcpServers`) | **Yes.** Generated. | Reload the window |
 | Karabiner rules (changed in its app) | `config/karabiner/` | **No.** Live link. | Instant |
 | Rex config (`init.lua`), on the M2 | `config/rex/` | **No.** Live link. | `rex config reload` |
-| Anything else in `home/` (zsh, git, Ghostty, herdr, AeroSpace, mise, tmux, agents, skills, your scripts) | `home/…` | **Yes.** It's a copy. | `apply`, then reload the app (below) |
+| Anything else in `home/` (zsh, git, herdr, AeroSpace, mise, agents, skills, your scripts; Ghostty and tmux until they retire) | `home/…` | **Yes.** It's a copy. | `apply`, then reload the app (below) |
 | `Brewfile` | repo root | **Yes.** `apply` runs `brew bundle` when it changes. | `apply` |
 | `docs/`, `README.md`, `AGENTS.md`, `scripts/`, `install.sh` | repo only | **No.** Nothing is copied. | Nothing to do |
 
@@ -122,8 +122,10 @@ The same thing as a table:
 | App | How to reload |
 |---|---|
 | zsh | Open a new tab, or run `exec zsh` |
-| Ghostty | `Cmd+Shift+,` |
+| Rex (`init.lua`) | `rex config check && rex config reload` |
+| Rex app settings (from the settings script) | Quit and reopen Rex |
 | herdr | `herdr server reload-config` |
+| Ghostty (fallback) | `Cmd+Shift+,` |
 | AeroSpace | `aerospace reload-config` |
 | tmux | `Ctrl+F` then `r` (your tmux prefix is `Ctrl+F`) |
 | git, mise | Takes effect on the next command |
@@ -150,7 +152,7 @@ Many apps let you change settings from inside the app: `Cmd+-` for a smaller fon
 
 | Lane | Change made inside the app | Shows in `git diff`? |
 |---|---|---|
-| **Copied** (Ghostty, herdr, AeroSpace…) | Either temporary (gone when the app restarts, like Ghostty's `Cmd+-`), or written to the copy in `~`, where the next `apply` overwrites it | **No.** To keep it, edit the repo file with `cze`, or rescue a written change with `chezmoi re-add` |
+| **Copied** (herdr, AeroSpace, Rex's app settings…) | Either temporary (gone when the app restarts, like `Cmd+-` in Rex), or written to the copy in `~`, where the next `apply` overwrites it | **No.** To keep it, edit the repo file with `cze`, or rescue a written change with `chezmoi re-add` |
 | **Linked** (Neovim, VS Code settings, Karabiner) | Written straight into the repo, because `~` links to it | **Yes**, immediately. Commit it like any other change |
 | **Generated** (agent settings) | Managed settings are put back by the next `apply` ([chapter 3](03-how-files-are-made.md#merged-files-modify_)) | **No.** Change `agents.yaml` instead |
 
@@ -545,7 +547,7 @@ git status                                        # nothing changed
 
 - **A change disappeared after `apply`**: check which branch you're on with `git branch --show-current`. If it's `main` and the change is still on an unmerged branch, that's the [one rule](#the-one-rule-your-m2-follows-the-branch-youre-on) at work: merge the branch, or switch back to it.
 - ***"…has changed since chezmoi last wrote it"***: you (or an app) edited the copy in `~`. Run `chezmoi diff` to look; then `chezmoi re-add` to keep your edit, or `chezmoi apply --force` to throw it away.
-- **`MM .claude/settings.json` in `chezmoi status`**: herdr added its hook to Claude's settings after chezmoi wrote them (on a new machine, and after a herdr update). Harmless: `chezmoi apply` merges them again and keeps herdr's hook ([merged files](03-how-files-are-made.md#merged-files-modify_)).
+- **`MM .claude/settings.json` in `chezmoi status`**: herdr or Rex added its hook to Claude's settings after chezmoi wrote them (on a new machine, and after an update), sometimes re-saving the file in a different key order. Harmless: `chezmoi apply` merges them again and keeps their hooks ([merged files](03-how-files-are-made.md#merged-files-modify_)).
 - **`.config/git/config has changed since chezmoi last wrote it`** on an Ubuntu spare, after `gh auth login`: gh added its login lines, which the dotfiles already contain there; answering `o` (overwrite) is safe ([chapter 14](14-spare-linux.md#when-it-breaks)).
 - **A linked config (Neovim, VS Code, Karabiner) stopped showing changes in `git diff`**, or shows `MM` in `chezmoi status`: an app replaced the link with a file. Don't use `re-add` here; follow [When a link quietly turns into a file](#when-a-link-quietly-turns-into-a-file).
 - **A template error during apply**: see [chapter 3](03-how-files-are-made.md#templates).

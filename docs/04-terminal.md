@@ -1,80 +1,87 @@
-# 4. The terminal: Ghostty, herdr, zsh
+# 4. The terminal: Rex, zsh (and herdr on the spares)
 
 [← How files are made](03-how-files-are-made.md) · Next: [AI agents →](05-ai-agents.md)
 
-Three layers sit between you and your commands. It helps to know which one does what:
+Two layers sit between you and your commands on the M2. It helps to know which one does what:
 
 ```mermaid
 flowchart TB
-    G["Ghostty: the window<br/>(fonts, colours, copy and paste)"]:::step
-    H["herdr: sessions inside the window<br/>(panes, tabs, workspaces; keeps running when you close it)"]:::step
+    R["Rex: the window and the sessions in it<br/>(tabs, panes, fonts, copy and paste;<br/>keeps running when you close it)"]:::step
     Z["zsh: the shell in each pane<br/>(reads your commands, aliases, prompt)"]:::output
-    G --> H --> Z
+    R --> Z
     classDef step fill:#f1f5f9,stroke:#64748b,color:#1e293b
     classDef output fill:#dcfce7,stroke:#15803d,color:#052e16
 ```
 
-> **Terminal** (or terminal emulator): the app that shows a text window where you type commands. **Shell**: the program inside it that reads and runs those commands. Ghostty is the terminal; zsh is the shell.
+> **Terminal** (or terminal emulator): the app that shows a text window where you type commands. **Shell**: the program inside it that reads and runs those commands. Rex is the terminal; zsh is the shell. **Multiplexer**: a terminal that holds many terminals (tabs, panes) and keeps them running after you close the window; Rex is that too.
 
-## Rex: replacing Ghostty and herdr (in progress, the M2)
+On the Ubuntu spares it's three layers, as it was on the M2 before Rex: Ubuntu's terminal, then herdr for the sessions, then zsh ([below](#herdr-on-the-ubuntu-spares)).
 
-[Rex](https://www.superlogical.com/rex/) is Superlogical's terminal workspace: a terminal (like Ghostty) and a session server (like herdr) in one app, from Ghostty's creator. Sessions keep running when you close the window. It's in closed beta, so the move is staged: Ghostty and herdr stay installed, and the sections below still describe them, until Rex has carried the daily work for a couple of weeks.
+## Rex: the window and your sessions (the M2)
 
-- **Install:** a download, not Homebrew: [the DMG](https://www.superlogical.com/rex/docs/installation) (macOS 15 or later) into `/Applications/Rex.app`.
-- **The `rex` command:** it lives deep inside the app, so `~/.local/bin/rex` (from the dotfiles) passes everything to it. `rex --help` lists the rest.
-- **Config:** `config/rex/init.lua`, linked to `~/.config/rex` (lane 2, like Neovim). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `rex keymap` lists every binding and where it came from.
-- **Agents:** `chezmoi apply` runs `rex skill setup`, which gives Claude Code Rex's skill (in the shared `~/.agents/skills/rex`) and a hook in `~/.claude/settings.json` that tells each new session it's running in Rex. Start a new Claude session after setup; Claude runs hooks only in folders you've trusted. `rex skill status` says if it needs redoing.
-- **Keys:** Rex's own are Cmd-based (`Cmd+T` tab, `Cmd+D` split, `Cmd+K` sessions, `Shift+Cmd+P` command palette). On top, `init.lua` gives herdr's `Ctrl+B` keys (`Ctrl+B v` split, `Ctrl+B h/j/k/l` move, `Ctrl+B w` sessions; `rex keymap | grep ctrl+b` lists them). `Alt+letter` belongs to AeroSpace, so keep Alt keys out of `init.lua`.
-- **`Alt+Enter`** opens a new Rex window (AeroSpace runs `~/.local/bin/rex-new-window`). It asks the running Rex, which needs **Settings → General → Remote Control** on; without it, `Alt+Enter` only brings Rex forward.
-- **App settings** (theme, font, tab layout, Remote Control) live in macOS's settings for Rex, not in `init.lua`. The dotfiles keep them in `run_onchange_after_40-rex-settings.sh.tmpl` and write them back on a new Mac. Changed one in Rex and want to keep it: `defaults read com.superlogical.rex <name>`, then update the value in that script.
-- **Notifications:** clicking an agent's "needs you" notification brings Rex forward when the agent runs in Rex, Ghostty otherwise.
-- **`wt` and `tt` in Rex:** `wt <branch>` opens a new Rex tab named after the branch, in its worktree, with the agent running ([chapter 6](06-worktrees.md)); `tt` opens a picked project as a new tab. Both notice they're in Rex from the `REX_BLOCK` variable Rex sets in its terminals.
+**What it is.** [Rex](https://www.superlogical.com/rex/) is Superlogical's terminal workspace, from Ghostty's creator: a terminal and a session server in one app. The **server** (a program that keeps running on its own) owns your terminals, so they keep going after you close the window or even quit Rex. It replaced Ghostty (the window) and herdr (the sessions) on the M2 in December 2026. It's in closed beta.
 
-Not on the Ubuntu spares: Rex has no Linux app yet.
+**Why you have it.** With two or three agents working at once, you need to see at a glance which one needs you, and closing a window by accident shouldn't kill a 20-minute agent run. Rex does both in one app, and after a restart it resumes Claude and Copilot sessions where they left off (`claude --resume`).
 
-## Ghostty: the window
+**Words you need.** Rex's app and its `rex` command use slightly different names for the same things:
 
-**What it is.** A fast, native macOS terminal app. It replaced WezTerm. (On the Ubuntu spares you use Ubuntu's own terminal instead; herdr and zsh below work the same there. Copy and paste there are `Ctrl+Shift+C` / `Ctrl+Shift+V`.)
-
-**Why you have it.** It's fast and simple, and it supports the newer terminal features AI agents use: desktop notifications, images, and Shift+Enter for a new line in a prompt. Splits and tabs are herdr's job, so Ghostty's config stays tiny, and switching terminals later would cost little.
+| In the app | In `rex` commands | Meaning |
+|---|---|---|
+| Session | session | A set of tabs, one per project or job; `Cmd+K` switches |
+| Tab (the list on the left) | window | A layout of panes |
+| Pane | block | One real terminal |
+| Prefix | | `Ctrl+B`: press it, **let go**, then the action key (herdr's keys, kept on purpose) |
 
 **The 20% you'll use**
 
-| Action | Keys |
+| Action | Keys / command |
 |---|---|
-| New window / tab | `Cmd+N` / `Cmd+T` |
-| Close | `Cmd+W` |
-| Reload config | `Cmd+Shift+,` |
-| Text smaller / bigger / back to normal (**temporary**) | `Cmd+-` / `Cmd+=` / `Cmd+0` |
+| New window | `Alt+Enter` from anywhere (AeroSpace), or `Shift+Cmd+N` in Rex |
+| New tab | `Cmd+T` or `Ctrl+B c` |
+| Next / previous tab, tab 1–9 | `Ctrl+B n` / `Ctrl+B p`, `Ctrl+B 1`–`9`, or click it in the list |
+| Split right / down | `Cmd+D` or `Ctrl+B v` / `Shift+Cmd+D` or `Ctrl+B -` |
+| Move between panes | `Ctrl+B h` `j` `k` `l`, or click |
+| Zoom a pane (toggle) / close it | `Ctrl+B z` / `Ctrl+B x` (`Cmd+W` closes a pane, then the tab, then the window) |
+| Resize panes | `Ctrl+B r`, then `h` `j` `k` `l`; `Esc` or `Enter` to finish |
+| Switch session | `Cmd+K` or `Ctrl+B w` |
+| Find any action or key | `Shift+Cmd+P` (command palette), or `Ctrl+B ?` |
+| A real `Ctrl+B` for the program (Neovim, Claude Code) | `Ctrl+B Ctrl+B` |
+| Text smaller / bigger / normal (**temporary**) | `Cmd+-` / `Cmd+=` / `Cmd+0` |
 | New line in an agent prompt (instead of sending) | `Shift+Enter` |
-| Copy | Just select with the mouse (copy-on-select is on) |
-| Paste | `Cmd+V` |
+| A worktree tab with an agent / a project tab | `wt <branch>` ([chapter 6](06-worktrees.md)) / `tt` |
+| Leave, keeping everything running | Close the window, or quit Rex (`Cmd+Q`) |
 
-**Making Ghostty your "default" terminal.** macOS has no single default-terminal setting, so it's set in a few places:
-- Dock: right-click the Ghostty icon → **Options → Keep in Dock** (and **Open at Login** if you like).
-- Keyboard: `Alt+Enter` used to open a new Ghostty window; it now opens Rex (see "Rex" above). Open Ghostty from the Dock or Spotlight while it's still around.
-- VS Code: **Open in External Terminal** uses Ghostty (`terminal.external.osxExec` in `config/vscode/settings.json`). VS Code's built-in terminal panel is separate and unchanged.
-- Finder: right-click a `.command` or `.sh` file → **Get Info → Open with → Ghostty → Change All…**
+`rex keymap` lists every binding with the line it came from; `rex ls` lists your sessions from any terminal.
 
-**Config:** `home/dot_config/ghostty/config` (lane 1). Edit it, run `chezmoi apply`, then press `Cmd+Shift+,` in Ghostty.
+**Try it (10 min)**
+1. `Alt+Enter`, then `cd ~/Projects/go-todos-htmx` and run `claude`.
+2. `Ctrl+B v` to split. In the new pane, run `git status`.
+3. Quit Rex completely (`Cmd+Q`), then `Alt+Enter` again. Both panes are still there, Claude included.
 
-**Changing the font size for good.** `Cmd+-` and `Cmd+=` only change the running app; the size resets when Ghostty restarts. Use them to *find* a size you like, then make it permanent:
-1. Count your `Cmd+-` presses (one point each), then press `Cmd+0` to reset.
-2. `cze ~/.config/ghostty/config` and change `font-size = …` to the new number. Save; `cze` applies it.
-3. Press `Cmd+Shift+,` to reload.
-4. Check: `chezmoi diff` prints nothing, `git diff` shows the one-line change. Commit it.
+**Config** comes in two parts, because Rex keeps some settings itself:
+- **Keys and actions:** `config/rex/init.lua`, linked to `~/.config/rex` (lane 2, like Neovim, [chapter 2](02-chezmoi-basics.md)). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `Alt+letter` belongs to AeroSpace, so keep Alt keys out of it.
+- **App settings** (theme, font, tab layout, Remote Control): Rex's Settings window (or search the command palette). Rex saves them in macOS's settings for `com.superlogical.rex`, not in `init.lua`, so the dotfiles keep a copy in `run_onchange_after_40-rex-settings.sh.tmpl` and write it back on a new Mac. Today: themes phosphor-archive (dark) and merino-light, Iosevka Charon Mono 12, vertical tabs, sidebar on the left. **Changed one and want to keep it?** `defaults read com.superlogical.rex <name>`, then update the value in that script.
 
-**Try it.** Open Ghostty and run `claude`. Type a line, press `Shift+Enter`, type a second line, then press `Enter`. You just sent a two-line prompt.
+**Setup the dotfiles do for you**
+- **Install:** a download, not Homebrew: [the DMG](https://www.superlogical.com/rex/docs/installation) (macOS 15 or later) into `/Applications/Rex.app`. Everything below waits for it.
+- **The `rex` command:** it lives deep inside the app, so `~/.local/bin/rex` passes everything to it.
+- **`Alt+Enter`:** AeroSpace runs `~/.local/bin/rex-new-window`, which asks the running Rex for a window. That needs **Settings → General → Remote Control** on (the settings script turns it on).
+- **Agents:** `chezmoi apply` runs `rex skill setup`: Claude Code gets Rex's skill (in the shared `~/.agents/skills/rex`) and a hook that tells each new session it's in Rex. `rex skill status` says if it needs redoing.
+- **Notifications:** clicking an agent's "needs you" notification brings Rex forward.
+- **`wt` and `tt`** notice they're in Rex from the `REX_BLOCK` variable Rex sets in its terminals.
 
 **When it breaks**
-- Fonts look wrong: the config uses **Iosevka Charon Mono** for text (from the Brewfile) and **JetBrainsMono NFM** behind it for the icons Iosevka lacks. Check both are installed: `/Applications/Ghostty.app/Contents/MacOS/ghostty +list-fonts | grep -e 'Iosevka Charon' -e JetBrains`. To go back to JetBrains only, delete the `font-family = Iosevka Charon Mono` line in `home/dot_config/ghostty/config`.
-- Check the config for mistakes: `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config`.
+- **Rex stops responding** (spinning cursor): Force Quit it (`Option+Cmd+Esc`) and reopen. Your sessions live in the server, so they survive. `rex server status` checks the server, `rex server logs | tail -40` shows what it was doing. Note the last keys you pressed: it's a beta.
+- **`Alt+Enter` only brings Rex forward:** Remote Control is off (Settings → General).
+- **A key does nothing or the wrong thing:** `rex config check`, then `rex keymap | grep <key>` shows what's bound and where.
+- **A command behaves like an old version** (for example `wt prune` creates a branch called `prune`): that pane's shell started before the change and still has the old functions in memory. Rex keeps panes alive for days, so this happens after any change to `~/.config/zsh/`. Run `exec zsh` in the pane, or open a new one. `whence -v <name>` says where a command came from.
+- Docs: <https://www.superlogical.com/rex/docs>
 
-## herdr: where your agents live
+## herdr: on the Ubuntu spares
 
-**What it is.** A **terminal multiplexer**: one window holding many terminals, organized into workspaces and tabs. A background **server** (a program that keeps running on its own) owns those terminals, so they keep going after you close Ghostty. Unlike older multiplexers such as tmux, herdr understands AI agents and marks each one **working**, **blocked** (waiting for you), **done** or **idle**.
+Rex has no Linux app, so the spares keep herdr. It's also still installed on the M2 until mid-December, as a fallback and because your phone's Ovis app connects through it ([chapter 9](09-desktop.md)).
 
-**Why you have it.** With two or three agents working at once, you need to see at a glance which one needs you. Closing a window by accident shouldn't kill a 20-minute agent run. Your phone also connects through herdr ([chapter 9](09-desktop.md)).
+**What it is.** A **terminal multiplexer**: one window holding many terminals, organized into workspaces and tabs. A background **server** (a program that keeps running on its own) owns those terminals, so they keep going after you close the terminal window. Unlike older multiplexers such as tmux, herdr understands AI agents and marks each one **working**, **blocked** (waiting for you), **done** or **idle**.
 
 ### Words you need
 
@@ -104,7 +111,7 @@ flowchart TB
 
 | Action | Keys / command |
 |---|---|
-| Start, or reconnect | `herdr` (from a normal Ghostty tab) |
+| Start, or reconnect | `herdr` (from a plain terminal) |
 | **Detach** (everything keeps running) | `Ctrl+B` then `q` |
 | Show every key binding | `Ctrl+B` then `?` |
 | Split right / split down | `Ctrl+B` then `v` / `Ctrl+B` then `-` |
@@ -121,12 +128,12 @@ flowchart TB
 
 The mouse works for everything: click panes, drag borders, right-click for menus. You don't need the keys on day one.
 
-**Try it (10 min)**
-1. In Ghostty: `cd ~/Projects/go-todos-htmx && herdr`.
+**Try it (10 min, on a spare)**
+1. In the terminal: `cd ~/Projects/go-todos-htmx && herdr`.
 2. Run `claude` in the pane. Watch the sidebar status change as it works.
 3. `Ctrl+B` then `v` to split. In the new pane, run `git status`.
-4. `Ctrl+B` then `q` to detach. **Quit Ghostty completely** (`Cmd+Q`).
-5. Open Ghostty again and run `herdr`. Everything is still there, Claude included.
+4. `Ctrl+B` then `q` to detach. **Close the terminal window.**
+5. Open a terminal again and run `herdr`. Everything is still there, Claude included.
 
 **When it breaks**
 - *"Saved directory is unavailable"*: a workspace points at a deleted folder. Close it: right-click the workspace → close, or `herdr workspace list` then `herdr workspace close <id>`.
@@ -136,7 +143,11 @@ The mouse works for everything: click panes, drag borders, right-click for menus
 - Config: `home/dot_config/herdr/config.toml`. After `chezmoi apply`, run `herdr server reload-config`.
 - Docs: <https://herdr.dev/docs/>
 
-**tmux** is still installed as a fallback multiplexer. Its prefix is `Ctrl+F`; `tmuxf` picks a session and `tmuxkill` ends one.
+## Ghostty and tmux: the M2's fallback until mid-December
+
+Ghostty (the M2's terminal before Rex) and tmux stay installed until Rex has carried the daily work for a couple of weeks; then they leave the dotfiles. Until then:
+- **Ghostty:** open it from the Dock or Spotlight. Config: `home/dot_config/ghostty/config` (Iosevka Charon Mono 12, JetBrainsMono NFM behind it for icons, Catppuccin Mocha); after `chezmoi apply`, `Cmd+Shift+,` reloads it. `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config` checks it.
+- **tmux:** prefix `Ctrl+F`; `tmuxf` picks a session and `tmuxkill` ends one.
 
 ## zsh: your shell
 

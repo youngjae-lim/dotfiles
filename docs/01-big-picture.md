@@ -35,7 +35,7 @@ The same repo sets up more than one computer:
 | Called here | What it is | Gets |
 |---|---|---|
 | **The M2** | Your M2 MacBook Pro, on macOS: the main computer | Everything. It's where you change the dotfiles |
-| **The Mac Pro**, **the Mac mini** | Old Macs running Ubuntu: **the Ubuntu spares** | The shared part: shell, Neovim, mise, herdr, agents ([chapter 14](14-spare-linux.md)) |
+| **The Mac Pro**, **the Mac mini** | Old Macs running Ubuntu: **the Ubuntu spares** | The shared part: shell, Neovim, mise, agents; herdr instead of Rex ([chapter 14](14-spare-linux.md)) |
 
 Most chapters describe the M2. Where something differs on the spares, the chapter says so. Chapter 9 (windows and keys) is about the M2 only.
 
@@ -67,7 +67,7 @@ flowchart TB
 
 | Lane | Which files | How you change them |
 |---|---|---|
-| **1. Copied** | zsh, git, tmux, Ghostty, herdr, AeroSpace, mise, your scripts | Edit in `~/Dotfiles/home/`, then run `chezmoi apply`. **Editing `~/.zshrc` directly doesn't stick**: the next apply overwrites it. |
+| **1. Copied** | zsh, git, herdr, AeroSpace, mise, your scripts (and Rex's app settings) | Edit in `~/Dotfiles/home/`, then run `chezmoi apply`. **Editing `~/.zshrc` directly doesn't stick**: the next apply overwrites it. |
 | **2. Linked** | Neovim, VS Code settings and keys, Karabiner | **Exactly like before.** Edit, save, done. No apply. |
 | **3. Generated** | Settings for Claude, Copilot, Gemini and VS Code's AI tools | Edit one file (`agents.yaml`), run `scripts/check.sh`, then `chezmoi apply`. Never edit the outputs. |
 
@@ -83,45 +83,41 @@ This setup has a lot of tools. Here's where each one sits. You don't need them a
 flowchart TB
     subgraph WIN["Your screen"]
         AERO["AeroSpace<br/>arranges app windows"]:::step
-        subgraph GH["Ghostty: the terminal window"]
-            subgraph HD["herdr: keeps terminals running, shows agent status"]
-                P1["pane: Claude"]:::agent
-                P2["pane: Copilot"]:::agent
-                P3["pane: your shell (zsh)"]:::step
-            end
+        subgraph HD["Rex: the terminal window; keeps terminals running, shows agent status"]
+            P1["pane: Claude"]:::agent
+            P2["pane: Copilot"]:::agent
+            P3["pane: your shell (zsh)"]:::step
         end
     end
     MISE["mise<br/>right node/python/go versions"]:::step --> P3
     CZ["chezmoi<br/>writes all the config files"]:::source --> HD
     OP["1Password<br/>holds secrets"]:::secret -->|at apply time| CZ
-    PHONE["Your phone"]:::step -->|"Tailscale + Ovis"| HD
+    PHONE["Your phone"]:::step -->|"Tailscale + Termux (SSH)"| HD
     classDef source fill:#dbeafe,stroke:#1d4ed8,color:#0b1b3f
     classDef step fill:#f1f5f9,stroke:#64748b,color:#1e293b
     classDef agent fill:#ffedd5,stroke:#c2410c,color:#431407
     classDef secret fill:#fee2e2,stroke:#b91c1c,color:#450a0a
     style WIN fill:#f8fafc,stroke:#94a3b8,color:#1e293b
-    style GH fill:#eef2f7,stroke:#64748b,color:#1e293b
     style HD fill:#e2e8f0,stroke:#475569,color:#0f172a
 ```
 
 The same picture in words, from the outside in:
 
 1. **AeroSpace** arranges your app windows side by side automatically. ([Chapter 9](09-desktop.md))
-2. **Ghostty** is the terminal app: the window where you type commands. ([Chapter 4](04-terminal.md))
-3. **herdr** runs inside Ghostty. It's like tabs and splits that **keep running when you close the window**, and it shows whether each AI agent is busy, done, or waiting for you. ([Chapter 4](04-terminal.md))
-4. **AI agents** (Claude Code, Copilot CLI, and Gemini CLI, which can't sign in with a personal account any more) run in herdr panes. They all read the **same** instructions and safety rules. ([Chapter 5](05-ai-agents.md))
-5. **zsh** is your shell, the program that reads what you type. ([Chapter 4](04-terminal.md))
-6. **mise** puts the right versions of node, python and go on your path. ([Chapter 8](08-languages-and-tools.md))
-7. **chezmoi** writes all these tools' config files from `~/Dotfiles`. ([Chapters 2](02-chezmoi-basics.md) and [3](03-how-files-are-made.md))
-8. **1Password** holds your secrets. chezmoi copies them into a private file when you apply, so they never go into git. ([Chapter 7](07-secrets.md))
-9. **Tailscale + Ovis** let your phone see your agents and approve what they ask. ([Chapter 9](09-desktop.md))
+2. **Rex** is the terminal app: the window where you type commands, with tabs and splits that **keep running when you close the window**. It also shows whether each AI agent is busy, done, or waiting for you. It replaced Ghostty (the window) and herdr (the sessions) on the M2 in December 2026; the Ubuntu spares still use herdr. ([Chapter 4](04-terminal.md))
+3. **AI agents** (Claude Code, Copilot CLI, and Gemini CLI, which can't sign in with a personal account any more) run in Rex panes. They all read the **same** instructions and safety rules. ([Chapter 5](05-ai-agents.md))
+4. **zsh** is your shell, the program that reads what you type. ([Chapter 4](04-terminal.md))
+5. **mise** puts the right versions of node, python and go on your path. ([Chapter 8](08-languages-and-tools.md))
+6. **chezmoi** writes all these tools' config files from `~/Dotfiles`. ([Chapters 2](02-chezmoi-basics.md) and [3](03-how-files-are-made.md))
+7. **1Password** holds your secrets. chezmoi copies them into a private file when you apply, so they never go into git. ([Chapter 7](07-secrets.md))
+8. **Tailscale + Termux** let your phone reach the M2 and its agents. (Ovis, herdr's phone view, only sees herdr sessions, so it goes when herdr does.) ([Chapter 9](09-desktop.md))
 
 ## What's in the repo
 
 ```
 ~/Dotfiles/
 ├── home/          Lanes 1 and 3: what chezmoi copies or generates into ~
-├── config/        Lane 2: configs that apps edit themselves (nvim, vscode, karabiner)
+├── config/        Lane 2: configs edited in place (nvim, rex, vscode, karabiner; keyd for the spares)
 ├── docs/          These docs
 ├── scripts/       check.sh (test everything), macos-defaults.sh (one-time setup)
 ├── Brewfile       Every app and tool to install with Homebrew (Mac-only ones inside `if OS.mac?`)
