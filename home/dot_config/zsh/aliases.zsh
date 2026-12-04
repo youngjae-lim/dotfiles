@@ -25,3 +25,13 @@ alias czd='chezmoi diff'
 alias cza='chezmoi apply'
 alias cze='chezmoi edit --apply'
 
+
+# Ubuntu spares: GNOME's settings tools from Ubuntu, not Homebrew. Homebrew's
+# glib puts its own gsettings/gio first in PATH; they can't reach the desktop's
+# settings, so they show (and save) values GNOME never sees (docs chapter 14).
+if [[ $OSTYPE == linux* ]]; then
+  for _cmd in gsettings gio dconf; do
+    [[ -x /usr/bin/$_cmd ]] && alias $_cmd=/usr/bin/$_cmd
+  done
+  unset _cmd
+fi

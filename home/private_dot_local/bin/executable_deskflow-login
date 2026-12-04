@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# deskflow-login: what the spares' login entry runs (~/.config/autostart/
+# deskflow.desktop, docs chapter 14). Only where Deskflow is in use: its own
+# settings say it was running when it last closed (startCoreWithGui=true).
+set -uo pipefail
+grep -qsx startCoreWithGui=true "$HOME/.config/Deskflow/Deskflow.conf" || exit 0
+
+# No automatic screen lock on a Deskflow client. On Wayland, GNOME refuses
+# Deskflow's Remote Desktop session while the screen is locked ("Session
+# creation inhibited"), and Deskflow 1.26 retries every second for as long as
+# it stays locked: xdg-desktop-portal-gnome then pins a CPU core, and the
+# Mac mini sat at 90 °C for a day (2026-11-29 and 2026-12-04). Screen blanking
+# stays on; blanking doesn't lock.
+/usr/bin/gsettings set org.gnome.desktop.screensaver lock-enabled false
+/usr/bin/gsettings set org.gnome.desktop.screensaver ubuntu-lock-on-suspend false 2>/dev/null || true
+
+exec deskflow

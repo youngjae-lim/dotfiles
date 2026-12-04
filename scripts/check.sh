@@ -45,6 +45,7 @@ if have shellcheck; then
         home/.chezmoiscripts/run_onchange_after_16-keyd.sh.tmpl \
         home/.chezmoiscripts/run_onchange_after_17-gnome-keys.sh.tmpl \
         home/.chezmoiscripts/run_onchange_after_18-log-caps.sh.tmpl \
+        home/.chezmoiscripts/run_onchange_after_19-mac-fans.sh.tmpl \
         home/.chezmoiscripts/run_onchange_after_40-rex-settings.sh.tmpl \
         home/dot_claude/hooks/dotfiles/executable_guard-secrets.sh.tmpl; do
         out="$tmp/$os-$(basename "$t" .tmpl)"
