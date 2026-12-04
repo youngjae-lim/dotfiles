@@ -33,6 +33,7 @@ flowchart TB
 wt <branch> [claude|copilot|gemini|none] [base]
 ```
 
+- **Inside Rex** (the M2, [chapter 4](04-terminal.md)): creates `../<repo>--<branch>` next to the repo and opens it as a **new Rex tab** named after the branch, with the agent running (Claude by default). When the agent exits, the tab stays as a shell there. `wt <branch> none` opens just the shell.
 - **Inside herdr:** creates the worktree (under `~/.herdr/worktrees/`), opens it as a **new workspace**, and starts the agent (Claude by default).
 - **Outside herdr:** creates `../<repo>--<branch>` next to the repo, moves you there, and starts the agent.
 - If the worktree already exists, it just takes you back to it.
@@ -66,7 +67,7 @@ wt prune                       # remove every clean worktree whose branch is mer
 - you made at least one commit on its branch (a brand-new branch is never treated as "merged"), **and**
 - the branch is merged: it's contained in `main`, or `gh` says its pull request was merged. That second check catches **squash merges**, where GitHub combines your commits into one new commit.
 
-Inside herdr, close the leftover workspace yourself after removing a worktree.
+Inside Rex or herdr, close the leftover tab or workspace yourself after removing a worktree.
 
 ## Worked example: add a feature with an agent, end to end
 

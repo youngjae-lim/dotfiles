@@ -37,12 +37,15 @@ sshf() {
   echo "SSH to ${selected}..." && ssh "$selected"
 }
 
-# Jump to a zoxide directory as a herdr workspace (replaces the old tmux `tt`).
+# Open a zoxide directory: in Rex as a new tab named after the project, in
+# herdr as a workspace, elsewhere by starting herdr there.
 tt() {
   local dir
-  dir=$(zoxide query -l | _fzf_pick 'Pick a project to open in herdr')
+  dir=$(zoxide query -l | _fzf_pick 'Pick a project to open')
   [[ -n $dir ]] || return
-  if [[ $HERDR_ENV == 1 ]]; then
+  if [[ -n ${REX_BLOCK:-} ]]; then
+    rex window new "${dir:t}" --cwd "$dir" >/dev/null
+  elif [[ $HERDR_ENV == 1 ]]; then
     herdr workspace create --cwd "$dir" --label "${dir:t}" --focus >/dev/null
   else
     cd "$dir" && herdr
