@@ -16,4 +16,5 @@ Library
 {{ else }}
 # Linux-only: apps GNOME opens at login (Deskflow on the mini)
 .config/autostart
+.local/bin/deskflow-login
 {{ end }}

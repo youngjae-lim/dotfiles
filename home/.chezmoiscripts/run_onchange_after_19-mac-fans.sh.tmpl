@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# Ubuntu spares on Mac hardware: fan control that follows the temperature.
+# Under Linux the Mac's own fan control (SMC) barely reacts to heat: on the
+# Mac mini the fan stayed at its 1,800 rpm minimum with the CPU at 90 °C
+# (docs chapter 14). mbpfan reads the CPU temperature and sets the fan
+# through the applesmc driver. Only where that driver is loaded (a Mac).
+# Asks for your Ubuntu password, only when this script changes.
+set -euo pipefail
+compgen -G '/sys/devices/platform/applesmc.*/fan1_input' >/dev/null || exit 0
+
+if ! dpkg -s mbpfan >/dev/null 2>&1; then
+	echo "chezmoi: installing mbpfan (fan control) and lm-sensors (asks for your Ubuntu password)"
+	sudo apt-get install -y mbpfan lm-sensors
+fi
+sudo systemctl enable --now mbpfan
+echo "chezmoi: mbpfan $(systemctl is-active mbpfan): the fan now follows the CPU temperature"
+{{- end }}

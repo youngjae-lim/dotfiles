@@ -142,6 +142,8 @@ The Mac mini's monitor sits to the right of the M2's, and **Deskflow** lets the 
 
 **At login:** the dotfiles add Deskflow to the mini's login apps (`~/.config/autostart/deskflow.desktop`), and Deskflow restarts the client by itself if it was running when it last closed. So once step 4 works, logging in is enough: no clicking Start. The entry only opens Deskflow where it has been used, so the Mac Pro stays quiet.
 
+**No automatic screen lock where Deskflow runs.** When GNOME locks the screen, it refuses Deskflow's request to control the keyboard and mouse ("Session creation inhibited"), and Deskflow 1.26 asks again every second until you unlock, which can be days. Each refusal costs a desktop service (`xdg-desktop-portal-gnome`) CPU time: on the mini it sat near 100% with the CPU at 90 °C, twice (November 29 and December 4). So at each login, the same entry turns **Automatic Screen Lock** and **Lock Screen on Suspend** off (`~/.local/bin/deskflow-login`). Screen blanking stays on; it doesn't lock. The trade-off: no password after the mini sits idle, fine for a machine that stays at your desk. A manual lock (`Super+L`) still starts the loop until you unlock, so don't lock the mini by hand.
+
 **But not at the login screen.** Deskflow runs inside your desktop session, so before you log in (after a restart, or after logging out) the M2's keyboard and mouse don't reach the mini. Two ways round it:
 
 - **Log in with the mini's own mouse:** click the accessibility icon (the person in a circle, top right of the login screen) → **Screen Keyboard**, and type your password on it.
@@ -172,6 +174,18 @@ GNOME has no tiling like AeroSpace, but the spares get **the same workspace keys
 **What's different:** windows don't tile themselves; snap them to a half with `Alt+Shift+H/J/K/L` instead. To fill the screen, double-click the title bar (or `Alt+Shift+Enter` for full screen). (Ubuntu's own `Super+arrow` keys still work on a keyboard plugged into the mini, but through Deskflow ⌘ arrives as Ctrl, so the M2's keyboard has no Super key there.) `Alt+H/J/K/L` focus doesn't exist here: switch with `Alt+Tab` (apps; a quick press goes back to the last one), ``Alt+` `` (windows of the same app) or `Alt+Esc` (every window, no popup). To see all twelve workspaces, push the pointer into the top-left corner, or click **Activities**.
 
 The script asks nothing (no password), and runs on the next `chezmoi apply` **at the desktop** (over SSH with nobody logged in, it waits, showing ` R .chezmoiscripts/17-gnome-keys.sh`). The first time, log out and back in once so Auto Move Windows starts.
+
+## Fans on the Macs
+
+Under Ubuntu, a Mac's own fan control barely reacts to heat: on the mini the fan stayed at its minimum (about 1,800 rpm) with the CPU at 90 °C. A Linux-only script (`run_onchange_after_19-mac-fans.sh.tmpl`) installs **mbpfan**, which reads the CPU temperature and sets the fans to match. It runs only on Mac hardware (where Linux's `applesmc` driver is loaded), so both spares get it, and asks for your Ubuntu password the first time.
+
+**Checking:**
+
+```sh
+sensors | grep -i package                              # CPU temperature: about 50 °C when idle
+cat /sys/devices/platform/applesmc.768/fan1_input      # fan speed in rpm
+systemctl is-active mbpfan                             # active
+```
 
 ## Logs: a size cap
 
@@ -221,13 +235,15 @@ You don't have to remember to test on a spare: the GitHub check now also applies
 - **`brew: command not found` right after installing**: the shell started before Homebrew existed. Log out and back in, or run `exec zsh`.
 - **Still in bash after logging back in**: `getent passwd $USER` should end in `/usr/bin/zsh`. If not: `sudo chsh -s /usr/bin/zsh $USER`.
 - **`Alt+T` etc. do nothing on a spare**: check `chezmoi status`; if it shows ` R .chezmoiscripts/17-gnome-keys.sh`, run `chezmoi apply` while logged in at the desktop.
-- **`Alt+T` etc. do nothing and Settings → Multitasking still says *Dynamic Workspaces*** (but `gsettings get org.gnome.mutter dynamic-workspaces` says `false`): the settings went to Homebrew's copy of `gsettings`, which saves to a private file GNOME never reads (`~/.config/glib-2.0/settings/keyfile`). Fixed in the dotfiles: `chezmoi update` at the desktop writes them again with Ubuntu's. When you run `gsettings` yourself, use `/usr/bin/gsettings`.
+- **`Alt+T` etc. do nothing and Settings → Multitasking still says *Dynamic Workspaces*** (but `gsettings get org.gnome.mutter dynamic-workspaces` says `false`): the settings went to Homebrew's copy of `gsettings`, which saves to a private file GNOME never reads (`~/.config/glib-2.0/settings/keyfile`). Fixed in the dotfiles: the setup scripts use Ubuntu's, and in your shell `gsettings`, `gio` and `dconf` are aliases for Ubuntu's copies (open a new terminal after `chezmoi update`). In scripts of your own, write `/usr/bin/gsettings`.
 - **Browsers don't open on `B`**: `sudo apt install gnome-shell-extensions` (spares set up before it was in `install.sh`), `chezmoi apply`, then log out and in.
 - **The login screen is landscape** (or the wrong resolution) though your desktop is right: it has its own display settings. Copy yours: see "The Mac mini's monitor" above.
 - **A "Remote Desktop" window after logging in on the mini** (Deskflow): turn **Allow Remote Interaction on**, keep "Remember This Selection" ticked, **Share**. Until you do, the M2's keyboard does nothing there. With "Remember" ticked it shouldn't ask again; if it asks at every login, that's worth looking into.
 - **Can't type on the mini after a restart or logging out** (Deskflow): you're at the login screen, where Deskflow doesn't run yet. Log in with the Screen Keyboard (accessibility icon, top right), or turn on Automatic Login: see "But not at the login screen" above.
 - **Deskflow doesn't open by itself after logging in** on the mini: it only does if the client was running when it last closed. Open Deskflow, press **Start** once, and it will from then on. If it still doesn't, check `ls ~/.config/autostart` lists `deskflow.desktop`; if not, `chezmoi apply`.
 - **The mouse lags or stutters on the mini** (Deskflow): see "Things to know" above: the M2's pointer speed, the home-network address, and an Ethernet cable on the M2.
+- **The mini runs hot and its fan is loud** (CPU near 90 °C, `xdg-desktop-portal-gnome` near the top of `top`): Deskflow's lock-screen loop (see "No automatic screen lock" above). Count it: `journalctl --user -b | grep -c 'Session creation inhibited'` (hundreds or more means it's looping). End a loop already running with `systemctl --user restart xdg-desktop-portal-gnome`, or restart the mini. Then check `/usr/bin/gsettings get org.gnome.desktop.screensaver lock-enabled` says `false`; if not, log out and in once (the login entry sets it).
+- **The fan stays at its minimum while the CPU is hot:** `systemctl is-active mbpfan`. If it isn't `active`, `chezmoi apply` (or `sudo systemctl enable --now mbpfan`).
 - **Logs growing fast, or the disk filling up:** `sudo tail -n 30 /var/log/syslog` shows what's repeating; fix that program (the caps above only limit the damage). If an rsyslog update asks whether to keep your version of `/etc/logrotate.d/rsyslog`, keep it (it holds the `maxsize` line).
 - **1Password installed twice** (apt and snap): the two conflict, and the snap's errors flooded the Mac Pro's logs. Keep the apt one, which `install.sh` installs: `sudo snap remove 1password`. `install.sh` warns if it finds both. Don't install 1Password from App Center.
 - **Caps Lock does nothing special** (no Esc, no arrows): check `systemctl is-active keyd` says `active`, then `sudo systemctl restart keyd` (keyd reads its mapping only when it starts). If `chezmoi status` shows ` R .chezmoiscripts/16-keyd.sh`, run `chezmoi apply` to finish the setup.
