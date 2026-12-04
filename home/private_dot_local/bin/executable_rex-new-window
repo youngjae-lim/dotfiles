@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# rex-new-window: a new window in the running Rex, or start Rex. Bound to
+# Alt+Enter in aerospace.toml (docs chapter 9). Asking the running app keeps
+# one Rex in the Dock. That needs Rex's Settings → General → Remote Control
+# on; without it (or when Rex isn't running) this falls back to `open -a Rex`,
+# which starts Rex or just brings it forward.
+set -uo pipefail
+rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+"$rex" "do" client.window.new >/dev/null 2>&1 || open -a Rex

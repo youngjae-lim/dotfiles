@@ -99,7 +99,7 @@ flowchart TD
 
 ### 1. Start in herdr, in `~/Dotfiles`, on a fresh `main`
 
-In Ghostty (`Alt+Enter` for a new window):
+In a terminal window (`Alt+Enter` for a new one):
 
 ```sh
 herdr                                   # starts herdr, or reconnects to it
