@@ -4,3 +4,5 @@
 Claude outputs/
 # Karabiner writes these next to karabiner.json
 config/karabiner/automatic_backups/
+# Claude Code saves per-folder permissions here (e.g. after Rex's migration ran in config/rex)
+**/.claude/settings.local.json
