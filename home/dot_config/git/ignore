@@ -16,9 +16,10 @@
 .env.*.local
 .envrc.local
 
-# Agent-local files
+# Agent-local files (**/ = at any depth: a pattern with a slash otherwise only
+# matches at the top of a repo, and Claude Code then adds its own line here)
 CLAUDE.local.md
-.claude/settings.local.json
+**/.claude/settings.local.json
 .github/copilot/settings.local.json
 
 # Logs
