@@ -16,6 +16,18 @@ flowchart TB
 
 > **Terminal** (or terminal emulator): the app that shows a text window where you type commands. **Shell**: the program inside it that reads and runs those commands. Ghostty is the terminal; zsh is the shell.
 
+## Rex: replacing Ghostty and herdr (in progress, the M2)
+
+[Rex](https://www.superlogical.com/rex/) is Superlogical's terminal workspace: a terminal (like Ghostty) and a session server (like herdr) in one app, from Ghostty's creator. Sessions keep running when you close the window. It's in closed beta, so the move is staged: Ghostty and herdr stay installed, and the sections below still describe them, until Rex has carried the daily work for a couple of weeks.
+
+- **Install:** a download, not Homebrew: [the DMG](https://www.superlogical.com/rex/docs/installation) (macOS 15 or later) into `/Applications/Rex.app`.
+- **The `rex` command:** it lives deep inside the app, so `~/.local/bin/rex` (from the dotfiles) passes everything to it. `rex --help` lists the rest.
+- **Config:** `config/rex/init.lua`, linked to `~/.config/rex` (lane 2, like Neovim). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `rex keymap` lists every binding and where it came from.
+- **Agents:** `chezmoi apply` runs `rex skill setup`, which gives Claude Code Rex's skill (in the shared `~/.agents/skills/rex`) and a hook in `~/.claude/settings.json` that tells each new session it's running in Rex. Start a new Claude session after setup; Claude runs hooks only in folders you've trusted. `rex skill status` says if it needs redoing.
+- **Keys:** Rex's own are Cmd-based (`Cmd+T` tab, `Cmd+D` split, `Cmd+K` sessions, `Shift+Cmd+P` command palette). `Alt+letter` belongs to AeroSpace, so keep Alt keys out of `init.lua`.
+
+Not on the Ubuntu spares: Rex has no Linux app yet.
+
 ## Ghostty: the window
 
 **What it is.** A fast, native macOS terminal app. It replaced WezTerm. (On the Ubuntu spares you use Ubuntu's own terminal instead; herdr and zsh below work the same there. Copy and paste there are `Ctrl+Shift+C` / `Ctrl+Shift+V`.)

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Wires agents into herdr and shared MCP servers. Re-runs when inputs change.
+# Wires agents into herdr, Rex and shared MCP servers. Re-runs when inputs change.
 # herdr: {{ if lookPath "herdr" }}{{ output "herdr" "--version" | trim }}{{ end }}
 # mcp: {{ .agents.mcpServers | toJson | sha256sum }}
+# rex: {{ if stat "/Applications/Rex.app" }}installed{{ end }}
 set -uo pipefail
 
 if command -v herdr >/dev/null; then
@@ -12,6 +13,19 @@ if command -v herdr >/dev/null; then
   # Version-matched herdr skill, shared by all agents via ~/.agents/skills.
   mkdir -p "$HOME/.agents/skills/herdr"
   herdr --skill > "$HOME/.agents/skills/herdr/SKILL.md"
+fi
+
+# Rex (the M2): its agent skill, ~/.claude/skills/rex (= ~/.agents/skills/rex,
+# shared like herdr's), and its session-start hook in ~/.claude/settings.json
+# (modify_settings.json keeps other tools' hooks). Safe to repeat; Rex
+# updates don't need it again unless `rex skill status` says outdated.
+rex_bin="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+if [[ -x $rex_bin ]]; then
+  if "$rex_bin" skill setup >/dev/null; then
+    echo "rex: skill setup"
+  else
+    echo "rex: skill setup failed; run 'rex skill setup' to see why" >&2
+  fi
 fi
 
 # Claude Code keeps user MCP servers in ~/.claude.json (app state), so use its
