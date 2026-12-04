@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# rex: the command-line half of Rex (docs chapter 4, "Rex"). It ships inside
+# the app, in a folder whose name has a space, so this puts it on PATH.
+set -euo pipefail
+bin="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+if [[ ! -x $bin ]]; then
+	echo "rex: Rex.app isn't in /Applications (install it from https://www.superlogical.com/rex/docs/installation)" >&2
+	exit 127
+fi
+exec "$bin" "$@"

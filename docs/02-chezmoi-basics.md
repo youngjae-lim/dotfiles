@@ -108,6 +108,7 @@ The same thing as a table:
 | VS Code `settings.json`, `keybindings.json` | `config/vscode/` | **No.** Live link. | Saves instantly, or reload the window |
 | VS Code `mcp.json` | `agents.yaml` (`mcpServers`) | **Yes.** Generated. | Reload the window |
 | Karabiner rules (changed in its app) | `config/karabiner/` | **No.** Live link. | Instant |
+| Rex config (`init.lua`), on the M2 | `config/rex/` | **No.** Live link. | `rex config reload` |
 | Anything else in `home/` (zsh, git, Ghostty, herdr, AeroSpace, mise, tmux, agents, skills, your scripts) | `home/…` | **Yes.** It's a copy. | `apply`, then reload the app (below) |
 | `Brewfile` | repo root | **Yes.** `apply` runs `brew bundle` when it changes. | `apply` |
 | `docs/`, `README.md`, `AGENTS.md`, `scripts/`, `install.sh` | repo only | **No.** Nothing is copied. | Nothing to do |
@@ -162,7 +163,7 @@ Some apps save settings by writing a new file and swapping it in for the old one
 **Spot it:**
 
 ```sh
-ls -l ~/.config | grep -E "nvim|karabiner"                          # must start with l and show ->
+ls -l ~/.config | grep -E "nvim|karabiner|rex"                          # must start with l and show ->
 ls -l ~/Library/"Application Support"/Code/User | grep json          # settings.json, keybindings.json
 chezmoi status                                                       # a linked path listed here = suspicious
 ```

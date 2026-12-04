@@ -1,0 +1,15 @@
+-- Rex config (Superlogical's terminal workspace; docs chapter 4, "Rex").
+-- Linked, not copied: ~/.config/rex points here, so edits land in the repo.
+-- Rex doesn't watch this file. After an edit:
+--   rex config check    -- reports problems without changing anything
+--   rex config reload   -- applies it
+--   rex keymap          -- every binding, with the line it came from
+-- Rex needs no config: everything below is a change from its defaults.
+-- Docs: https://www.superlogical.com/rex/docs/customize/config
+--
+-- Keys: Rex's own are Cmd-based (Cmd+T tab, Cmd+D split, Cmd+K sessions,
+-- Shift+Cmd+P command palette). Alt+letter belongs to AeroSpace, so don't
+-- bind Alt keys here.
+--
+-- Example (not active):
+-- rex.bind("cmd+d", "pane.split", { direction = "right" })
