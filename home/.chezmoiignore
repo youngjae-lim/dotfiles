@@ -11,6 +11,7 @@ Library
 .local/bin/ghostty-new-window
 .local/bin/launcher
 .local/bin/rex
+.local/bin/rex-new-window
 .local/bin/zathura-link-plugins
 {{ else }}
 # Linux-only: apps GNOME opens at login (Deskflow on the mini)

@@ -35,7 +35,7 @@ The M2 drives the 32-inch, usually with its lid closed (it needs its charger for
 
 | Action | Keys |
 |---|---|
-| **New Ghostty window** | `Alt+Enter` (a new window in the running Ghostty, so there's one Dock icon) |
+| **New terminal window (Rex)** | `Alt+Enter` (a new window in the running Rex, so there's one Dock icon; [chapter 4](04-terminal.md)) |
 | **Make this window fill the screen** (press again to go back) | `Alt+Shift+Enter` |
 | Focus window left/down/up/right | `Alt+H` `Alt+J` `Alt+K` `Alt+L` |
 | Move window left/down/up/right (swaps places with its neighbour) | `Alt+Shift+H/J/K/L` |
@@ -73,8 +73,8 @@ Workspaces are named with **letters you can remember**, and most apps open on th
 
 **Wide or tall screens.** Your config sets `default-root-container-orientation = 'auto'`: on a wide monitor, windows sit side by side; on a tall (portrait) one, they **stack top and bottom**. `Alt+/` flips between side by side and stacked if you want the other arrangement.
 
-- **One Ghostty in the Dock.** `Alt+Enter` asks the running Ghostty for a new window (through its AppleScript support, Ghostty 1.3+), so every terminal window belongs to one app. Opening a separate copy of the app each time, as `open -n` did, added a Dock icon per window. The first time, macOS asks whether AeroSpace may control Ghostty: allow it (System Settings → Privacy & Security → Automation, if you need to change it later).
-- **Ghostty has no automatic rule** on purpose. `Alt+Enter` opens a new terminal *where you are*; with a rule, every new terminal would jump to `T`.
+- **One Rex in the Dock.** `Alt+Enter` asks the running Rex for a new window (`rex do client.window.new`, which needs Rex's Remote Control setting on), so every terminal window belongs to one app. If Rex isn't running, it starts it. Opening a separate copy of the app each time, as `open -n` did, added a Dock icon per window. The first time, macOS asks whether AeroSpace may control Ghostty: allow it (System Settings → Privacy & Security → Automation, if you need to change it later).
+- **Rex has no automatic rule** on purpose (neither has Ghostty). `Alt+Enter` opens a new terminal *where you are*; with a rule, every new terminal would jump to `T`.
 - **Work and personal stay apart.** `W` holds everything for work (Work Chrome, Teams); `B` and `M` are personal. A Teams **call** opens in its own window on `W`; to take it full screen on the big monitor, send it to `Z` with `Alt+Shift+Z`, then move `Z` over with `Alt+Shift+Tab`.
 - **Chrome's two profiles** are told apart by the end of the window title: `(Work)` goes to `W`, everything else to `B`. Chrome sometimes sets the title a moment after the window appears, so a Work window occasionally lands on `B`: press `Alt+Shift+W`.
 - **Adding an app:** run `aerospace list-apps` to find its **bundle ID** (the unique name macOS gives each app, like `com.google.Chrome`), then copy one of the `[[on-window-detected]]` rules in `aerospace.toml`. Rules are checked top to bottom and the first match wins.

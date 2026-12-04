@@ -144,10 +144,11 @@ gaps.outer.right = 8
 # alt-enter = '''exec-and-forget osascript -e \
 # 'tell application "Terminal" to tell (do script) to activate' '''
 
-# Mine: alt + enter opens a new Ghostty window (replaces the old skhd rctrl+return binding).
-# A window in the running Ghostty, not a new copy of the app (`open -n` added a
-# Dock icon per window). See ~/.local/bin/ghostty-new-window.
-alt-enter = 'exec-and-forget ~/.local/bin/ghostty-new-window'
+# Mine: alt + enter opens a new Rex window (Rex replaced Ghostty, docs chapter 4;
+# before that a new Ghostty window, and before that skhd's rctrl+return).
+# A window in the running Rex, not a new copy of the app (one Dock icon).
+# See ~/.local/bin/rex-new-window (needs Rex's Remote Control setting on).
+alt-enter = 'exec-and-forget ~/.local/bin/rex-new-window'
 
 # Mine: alt + shift + enter toggles the focused window to fill the screen and back.
 alt-shift-enter = 'fullscreen'
@@ -281,7 +282,7 @@ alt-shift-l = ['join-with right', 'mode main']
 
 # Open apps on their workspace. Rules are checked top to bottom and the first
 # match wins, so the specific Chrome Work rule must stay above the general one.
-# Ghostty has no rule on purpose: Alt+Enter opens a terminal where you are.
+# Rex (and Ghostty) have no rule on purpose: Alt+Enter opens a terminal where you are.
 # Find an app's id with `aerospace list-apps`; a wrong id just never matches.
 
 [[on-window-detected]]

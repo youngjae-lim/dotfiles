@@ -24,7 +24,10 @@ flowchart TB
 - **The `rex` command:** it lives deep inside the app, so `~/.local/bin/rex` (from the dotfiles) passes everything to it. `rex --help` lists the rest.
 - **Config:** `config/rex/init.lua`, linked to `~/.config/rex` (lane 2, like Neovim). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `rex keymap` lists every binding and where it came from.
 - **Agents:** `chezmoi apply` runs `rex skill setup`, which gives Claude Code Rex's skill (in the shared `~/.agents/skills/rex`) and a hook in `~/.claude/settings.json` that tells each new session it's running in Rex. Start a new Claude session after setup; Claude runs hooks only in folders you've trusted. `rex skill status` says if it needs redoing.
-- **Keys:** Rex's own are Cmd-based (`Cmd+T` tab, `Cmd+D` split, `Cmd+K` sessions, `Shift+Cmd+P` command palette). `Alt+letter` belongs to AeroSpace, so keep Alt keys out of `init.lua`.
+- **Keys:** Rex's own are Cmd-based (`Cmd+T` tab, `Cmd+D` split, `Cmd+K` sessions, `Shift+Cmd+P` command palette). On top, `init.lua` gives herdr's `Ctrl+B` keys (`Ctrl+B v` split, `Ctrl+B h/j/k/l` move, `Ctrl+B w` sessions; `rex keymap | grep ctrl+b` lists them). `Alt+letter` belongs to AeroSpace, so keep Alt keys out of `init.lua`.
+- **`Alt+Enter`** opens a new Rex window (AeroSpace runs `~/.local/bin/rex-new-window`). It asks the running Rex, which needs **Settings → General → Remote Control** on; without it, `Alt+Enter` only brings Rex forward.
+- **App settings** (theme, font, tab layout, Remote Control) live in macOS's settings for Rex, not in `init.lua`. The dotfiles keep them in `run_onchange_after_40-rex-settings.sh.tmpl` and write them back on a new Mac. Changed one in Rex and want to keep it: `defaults read com.superlogical.rex <name>`, then update the value in that script.
+- **Notifications:** clicking an agent's "needs you" notification brings Rex forward when the agent runs in Rex, Ghostty otherwise.
 
 Not on the Ubuntu spares: Rex has no Linux app yet.
 
@@ -48,7 +51,7 @@ Not on the Ubuntu spares: Rex has no Linux app yet.
 
 **Making Ghostty your "default" terminal.** macOS has no single default-terminal setting, so it's set in a few places:
 - Dock: right-click the Ghostty icon → **Options → Keep in Dock** (and **Open at Login** if you like).
-- Keyboard: `Alt+Enter` opens a new Ghostty window from anywhere (an AeroSpace shortcut, [chapter 9](09-desktop.md)).
+- Keyboard: `Alt+Enter` used to open a new Ghostty window; it now opens Rex (see "Rex" above). Open Ghostty from the Dock or Spotlight while it's still around.
 - VS Code: **Open in External Terminal** uses Ghostty (`terminal.external.osxExec` in `config/vscode/settings.json`). VS Code's built-in terminal panel is separate and unchanged.
 - Finder: right-click a `.command` or `.sh` file → **Get Info → Open with → Ghostty → Change All…**
 
