@@ -67,7 +67,7 @@ wt prune                       # remove every clean worktree whose branch is mer
 - you made at least one commit on its branch (a brand-new branch is never treated as "merged"), **and**
 - the branch is merged: it's contained in `main`, or `gh` says its pull request was merged. That second check catches **squash merges**, where GitHub combines your commits into one new commit.
 
-Inside Rex or herdr, close the leftover tab or workspace yourself after removing a worktree.
+In Rex, `wt rm` and `wt prune` also close the worktree's tab (the one named after its branch). In herdr, close the leftover workspace yourself.
 
 ## Worked example: add a feature with an agent, end to end
 
@@ -81,7 +81,7 @@ flowchart TD
     D -->|"something's off"| C
     D --> E["5. push + PR<br/>merge on GitHub"]:::step
     E --> F["6. back in ~/Dotfiles<br/>git pull, chezmoi apply"]:::output
-    F --> G["7. wt prune<br/>close the tab"]:::source
+    F --> G["7. wt prune<br/>(closes its tab)"]:::source
     classDef source fill:#dbeafe,stroke:#1d4ed8,color:#0b1b3f
     classDef step fill:#f1f5f9,stroke:#64748b,color:#1e293b
     classDef output fill:#dcfce7,stroke:#15803d,color:#052e16
@@ -168,7 +168,7 @@ chezmoi apply                           # and reaches the M2's home folder
 wt prune                                # lists "remove feat/copilot-mix (PR merged)", asks, then removes it
 ```
 
-Then close the agent's tab: `Ctrl+B` `x` in each of its panes (or `Cmd+W`). **Check:** `wt ls` shows only `~/Dotfiles`, `git branch` shows only `main`.
+Its tab closes by itself; `wt prune` closes the tabs of the worktrees it removes. **Check:** `wt ls` shows only `~/Dotfiles`, `git branch` shows only `main`.
 
 ### What went wrong the first time, so it won't next time
 
