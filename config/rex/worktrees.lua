@@ -182,7 +182,7 @@ rex.action({
     local starts = {
       { id = "claude", title = "Claude", icon = "terminal" },
       { id = "copilot", title = "Copilot", icon = "terminal" },
-      { id = "", title = "Just a shell", icon = "terminal" },
+      { id = "shell", title = "Just a shell", icon = "terminal" },
     }
     if not created then
       table.insert(starts, 2, {
@@ -196,8 +196,8 @@ rex.action({
       items = starts,
       confirm = "Open tab",
     })
-    if start == nil then
-      start = "" -- cancelled here: still open the (maybe just created) worktree, with a shell
+    if start == nil or start == "shell" then
+      start = "" -- a plain shell (also when this pick is cancelled: the worktree may be new)
     end
 
     open_tab(ctx, dir, branch, start)
