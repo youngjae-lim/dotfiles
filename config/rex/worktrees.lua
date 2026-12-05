@@ -8,6 +8,7 @@
 local TERMINAL = "com.superlogical.terminal"
 local SHELL = "com.superlogical.terminal.shell"
 local HOME = os.getenv("HOME") or ""
+local REX = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
 
 -- Run git in dir. Returns its trimmed output, or nil and the error text.
 local function git(dir, args)
@@ -95,16 +96,28 @@ local function open_tab(ctx, dir, label, start)
     window_label = label,
     layout = { block = { flavor = SHELL, label = label, options = options } },
   })
-  -- new_window makes it the session's active window, but each app window
-  -- keeps its own selected tab, and the app puts the new tab right after the
-  -- current one (its order isn't the server's window order). So ask the app,
-  -- after this action ends and the palette has closed, for the next tab.
-  pcall(rex.client.queue, "client.tab.next")
+  -- Focus. new_window makes it the server's active window, but the app
+  -- switches back to the tab the palette was opened from as the palette
+  -- closes (rex window ls then shows the old tab ACTIVE), and a client action
+  -- queued from here runs too early. So: find the new tab's position (the
+  -- app shows tabs in the server's order), then have a short-lived `rex do`
+  -- select it a moment later, as from a terminal (needs Remote Control,
+  -- which the dotfiles turn on).
   if w and w.window_id then
-    pcall(rex.session.focus_window, { session_id = ctx.session_id, window_id = w.window_id })
-    local block = w.block_ids and w.block_ids[1]
-    if block then
-      pcall(rex.session.focus_block, { session_id = ctx.session_id, block_id = block })
+    local ok, view = pcall(rex.session.view, { session_id = ctx.session_id })
+    if ok and type(view) == "table" and type(view.windows) == "table" then
+      for i, win in ipairs(view.windows) do
+        if win.window_id == w.window_id then
+          rex.exec({
+            "sh",
+            "-c",
+            '(sleep 0.4; "$0" do client.tab.goto "index=$1") >/dev/null 2>&1 &',
+            REX,
+            tostring(i),
+          }, { timeout = 5 })
+          break
+        end
+      end
     end
   end
   return w
