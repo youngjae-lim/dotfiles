@@ -53,6 +53,23 @@ _wt_has_work() {
 }
 
 # wt rm <branch> [--force]: remove its worktree, then the branch if merged.
+# _wt_close_tabs <branch>...: in Rex, close this session's tabs named after
+# these branches (wt and the worktree palette name a worktree's tab after its
+# branch). Quietly does nothing outside Rex. Field names of `rex window ls
+# --json` aren't documented, so the common spellings are all accepted.
+_wt_close_tabs() {
+  [[ -n ${REX_BLOCK:-} ]] || return 0
+  (( $+commands[rex] && $+commands[jq] )) || return 0
+  local ids
+  ids=$(rex window ls --json 2>/dev/null | jq -r --args '
+    $ARGS.positional as $b
+    | (if type == "array" then . else (.windows // []) end)[]
+    | select((.label // .window_label // .title // "") as $l | $b | index($l) != null)
+    | (.window_id // .id // empty)' "$@") || return 0
+  [[ -n $ids ]] || return 0
+  rex window close ${(f)ids} >/dev/null && echo "wt: closed its Rex tab"
+}
+
 _wt_rm() {
   local branch=${1:-} force=${2:-} dir
   [[ -n $branch ]] || { echo "usage: wt rm <branch> [--force]"; return 1; }
@@ -73,7 +90,7 @@ _wt_rm() {
   else
     echo "wt: kept branch $branch (not merged; delete it with: git branch -D $branch)"
   fi
-  [[ -z ${REX_BLOCK:-} ]] || echo "wt: close its Rex tab if one is still open"
+  _wt_close_tabs "$branch"
   [[ ${HERDR_ENV:-} != 1 ]] || echo "wt: close its herdr workspace if one is still open"
 }
 
@@ -112,11 +129,12 @@ _wt_prune() {
   printf 'Remove %d worktree(s) and their branches? [y/N] ' "${#candidates[@]}"
   read -r reply
   [[ $reply == [yY]* ]] || return 0
+  local removed=()
   for line in "${candidates[@]}"; do
     dir=${line%%$'\t'*} branch=${line#*$'\t'}
-    git worktree remove "$dir" && git branch -D "$branch" >/dev/null && echo "wt: removed $branch"
+    git worktree remove "$dir" && git branch -D "$branch" >/dev/null && echo "wt: removed $branch" && removed+=("$branch")
   done
-  [[ -z ${REX_BLOCK:-} ]] || echo "wt: close the matching Rex tabs if they are still open"
+  ((${#removed[@]})) && _wt_close_tabs "${removed[@]}"
   [[ ${HERDR_ENV:-} != 1 ]] || echo "wt: close the matching herdr workspaces if they are still open"
 }
 # --- end wt lifecycle --------------------------------------------------------
