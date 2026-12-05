@@ -35,6 +35,14 @@ for i = 1, 9 do
   rex.bind(P .. i, "client.tab.goto", { index = i })
 end
 
+-- Tabs without the prefix, as in Chrome: Caps+Tab / Caps+Shift+Tab (Caps is
+-- Ctrl when held). Free everywhere: AeroSpace has Alt+Tab, Karabiner only
+-- maps Ctrl+h/j/k/l, and terminal programs never receive Ctrl+Tab.
+rex.bind("ctrl+tab", "client.tab.next")
+rex.bind("ctrl+shift+tab", "client.tab.previous")
+-- Back to where you just were (like AeroSpace's Alt+Tab for workspaces)
+rex.bind(P .. "tab", "client.navigate.back")
+
 -- Sessions = herdr's workspaces (herdr: w to switch). Cmd+K does the same.
 rex.bind(P .. "w", "session.switch")
 

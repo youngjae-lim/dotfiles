@@ -100,7 +100,7 @@ flowchart TD
 
 | You want to | Keys |
 |---|---|
-| Switch tab | click it in the list, or `Ctrl+B` `n` / `p` / `1`–`9` |
+| Switch tab | `Caps+Tab` / `Caps+Shift+Tab`, click it in the list, or `Ctrl+B` `n` / `p` / `1`–`9` |
 | Open a shell next to the agent | `Ctrl+B` `v` (splits right, in the same folder) |
 | Move between panes | `Ctrl+B` `h`/`j`/`k`/`l`, or click |
 | Close a pane, then its tab | `Ctrl+B` `x` (or `Cmd+W`) |

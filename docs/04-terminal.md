@@ -38,7 +38,8 @@ On the Ubuntu spares it's three layers, as it was on the M2 before Rex: Ubuntu's
 |---|---|
 | New window | `Alt+Enter` from anywhere (AeroSpace), or `Shift+Cmd+N` in Rex |
 | New tab | `Cmd+T` or `Ctrl+B c` |
-| Next / previous tab, tab 1–9 | `Ctrl+B n` / `Ctrl+B p`, `Ctrl+B 1`–`9`, or click it in the list |
+| Next / previous tab | `Caps+Tab` / `Caps+Shift+Tab` (as in Chrome), or `Ctrl+B n` / `Ctrl+B p` |
+| Tab 1–9 / the tab you were just on | `Ctrl+B 1`–`9` / `Ctrl+B Tab`, or click it in the list |
 | Split right / down | `Cmd+D` or `Ctrl+B v` / `Shift+Cmd+D` or `Ctrl+B -` |
 | Move between panes | `Ctrl+B h` `j` `k` `l`, or click |
 | Zoom a pane (toggle) / close it | `Ctrl+B z` / `Ctrl+B x` (`Cmd+W` closes a pane, then the tab, then the window) |
