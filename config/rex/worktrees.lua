@@ -95,8 +95,10 @@ local function open_tab(ctx, dir, label, start)
     window_label = label,
     layout = { block = { flavor = SHELL, label = label, options = options } },
   })
-  -- new_window makes it the active window, but the app can hand focus back to
-  -- the tab the palette was opened from as the palette closes: ask again.
+  -- new_window makes it the session's active window, but each app window
+  -- keeps its own selected tab. So also ask the app (after this action ends,
+  -- with the palette closed) to select the last tab, where new tabs go.
+  pcall(rex.client.queue, "client.tab.goto", { index = -1 })
   if w and w.window_id then
     pcall(rex.session.focus_window, { session_id = ctx.session_id, window_id = w.window_id })
     local block = w.block_ids and w.block_ids[1]
