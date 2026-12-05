@@ -42,6 +42,11 @@ rex.bind(P .. "w", "session.switch")
 rex.bind(P .. "shift+/", "client.palette.toggle")
 rex.bind(P .. "space", "client.palette.toggle")
 
+-- Worktrees (herdr: Shift+G): pick or create one, start an agent, new tab.
+-- The action lives in worktrees.lua, next to this file.
+require("worktrees")
+rex.bind(P .. "shift+g", "worktree_palette")
+
 -- Resize: Ctrl+B then r, then h j k l; Esc or Enter to finish
 rex.bind(P .. "r", "client.mode.enter", { name = "resize_pane" })
 rex.bind("resize_pane/h", "pane.resize", { direction = "left", amount = 1 })

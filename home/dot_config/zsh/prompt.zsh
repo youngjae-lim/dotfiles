@@ -60,3 +60,15 @@ precmd_functions+=(_fix_cursor)
 PROMPT="\$vi_mode_indicator ➜  %F{cyan}%(5~|%-1~/.../%3~|%4~)%f %F{blue}\$vcs_info_msg_0_%f | %(?|%F{green}|%F{red})%? ❱ %f"
 
 
+
+# Tell the terminal which folder you're in (OSC 7), at start and on every cd.
+# Rex needs it: new splits open in the same folder, and the worktree palette
+# (Ctrl+B Shift+G) knows which repo you're in. Ghostty works it out itself;
+# other terminals ignore it. Spaces and % are escaped, as in a file:// URL.
+_osc7_cwd() {
+  [[ -t 1 ]] || return 0
+  local p=${PWD//\%/%25}
+  printf '\e]7;file://%s%s\e\\' "${HOST}" "${p// /%20}"
+}
+chpwd_functions+=(_osc7_cwd)
+_osc7_cwd
