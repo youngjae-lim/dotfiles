@@ -96,22 +96,10 @@ local function open_tab(ctx, dir, label, start)
     layout = { block = { flavor = SHELL, label = label, options = options } },
   })
   -- new_window makes it the session's active window, but each app window
-  -- keeps its own selected tab. So also ask the app (after this action ends,
-  -- with the palette closed) to select it, by its position in the session's
-  -- tab order: Rex puts a new tab right after the current one, not at the end.
-  local index = -1
-  if w and w.window_id then
-    local ok, view = pcall(rex.session.view, { session_id = ctx.session_id })
-    if ok and type(view) == "table" and type(view.windows) == "table" then
-      for i, win in ipairs(view.windows) do
-        if win.window_id == w.window_id then
-          index = i
-          break
-        end
-      end
-    end
-  end
-  pcall(rex.client.queue, "client.tab.goto", { index = index })
+  -- keeps its own selected tab, and the app puts the new tab right after the
+  -- current one (its order isn't the server's window order). So ask the app,
+  -- after this action ends and the palette has closed, for the next tab.
+  pcall(rex.client.queue, "client.tab.next")
   if w and w.window_id then
     pcall(rex.session.focus_window, { session_id = ctx.session_id, window_id = w.window_id })
     local block = w.block_ids and w.block_ids[1]
