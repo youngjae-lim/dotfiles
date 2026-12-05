@@ -90,11 +90,21 @@ local function open_tab(ctx, dir, label, start)
   if start ~= "" then
     options.initial_input = start .. "\r" -- typed at the prompt, so the shell stays when it exits
   end
-  return rex.session.new_window({
+  local w = rex.session.new_window({
     session_id = ctx.session_id,
     window_label = label,
     layout = { block = { flavor = SHELL, label = label, options = options } },
   })
+  -- new_window makes it the active window, but the app can hand focus back to
+  -- the tab the palette was opened from as the palette closes: ask again.
+  if w and w.window_id then
+    pcall(rex.session.focus_window, { session_id = ctx.session_id, window_id = w.window_id })
+    local block = w.block_ids and w.block_ids[1]
+    if block then
+      pcall(rex.session.focus_block, { session_id = ctx.session_id, block_id = block })
+    end
+  end
+  return w
 end
 
 rex.action({
