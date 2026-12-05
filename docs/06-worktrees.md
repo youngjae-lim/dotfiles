@@ -46,6 +46,19 @@ wt <branch> [claude|copilot|gemini|none] [base]
 
 It lives in `config/rex/worktrees.lua`. If it says Rex doesn't know the pane's folder, run `exec zsh` in that pane (older shells don't report their folder yet) and try again.
 
+**Starting from a GitHub issue: the issue palette.** Press `Ctrl+B` then `Shift+I`, or pick **GitHub: Issues…** in the command palette, in a pane inside the repo. It takes you from an issue to an agent working on it in two picks:
+
+1. A list of the repo's open issues appears: number, title, labels and who's assigned. An issue that already has a branch or worktree says so. To reach one that isn't listed (closed, or older than the newest 100), type its number.
+2. Then pick what to start: **Claude, on issue #42** or **Copilot, on issue #42** (the agent starts already told to read the issue with `gh issue view 42 --comments` and work on it), or **Just a shell**. When the issue's worktree already existed, **Claude, continuing its last conversation** comes first.
+3. It opens as a new tab named after the branch.
+
+The worktree it uses:
+- **A new issue** gets a branch named `issue-<number>-<title words>`, such as `issue-42-fix-login-on-safari`, in a worktree next to the repo. The branch starts from the **default branch as it is on GitHub right now**: the palette fetches it first, whichever branch your pane is on.
+- **An issue with a branch already** (any branch named `issue-42` or `issue-42-…`) reuses it, and its worktree if it has one.
+- Push it as usual with `git push`: the dotfiles' git settings create the branch on GitHub the first time. When the PR mentions `Fixes #42`, merging it closes the issue, and `wt prune` cleans up the worktree and its tab.
+
+It uses the GitHub CLI, `gh`, which must be signed in: `gh auth status` checks that. It lives in `config/rex/issues.lua`.
+
 ## The life of a worktree
 
 ```mermaid

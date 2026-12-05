@@ -11,7 +11,7 @@ REX, and HERDR on a spare (Ctrl+B, then…)       CLAUDE CODE
   v / - split  h j k l move  z zoom             Esc stop       Esc Esc rewind
   x close pane c new tab  n / p / 1-9 tabs      Shift+Tab mode @file mention
   w sessions   ? or Space palette  r resize     !cmd shell     /clear /compact
-  Rex: Shift+G worktrees  Cmd+K sessions        /skills /mcp /permissions /hooks
+  Rex: Shift+G worktrees  Shift+I issues        /skills /mcp /permissions /hooks
   herdr: q detach  Shift+N  Alt+G lazygit
 
 AEROSPACE (M2; Alt = Option = right Cmd) SHELL

@@ -10,6 +10,9 @@ local SHELL = "com.superlogical.terminal.shell"
 local HOME = os.getenv("HOME") or ""
 local REX = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
 
+-- The helpers are shared: issues.lua (the issue palette) uses them too.
+local M = {}
+
 -- Run git in dir. Returns its trimmed output, or nil and the error text.
 local function git(dir, args)
   local argv = { "git" }
@@ -123,6 +126,30 @@ local function open_tab(ctx, dir, label, start)
   return w
 end
 
+-- The repo the focused pane is in. Returns the pane's folder, the main
+-- checkout's folder, the repo's name and the folder the repo sits in (where
+-- worktrees go). Stops with a message naming `who` if there's no repo.
+local function repo_here(who)
+  local here = focused_dir()
+  if not here then
+    error(who .. ": Rex doesn't know this pane's folder yet; run `exec zsh` in it (or open a new pane) and try again")
+  end
+  if not git(here, { "rev-parse", "--is-inside-work-tree" }) then
+    error(who .. ": " .. tilde(here) .. " isn't in a git repo")
+  end
+  local common = git(here, { "rev-parse", "--path-format=absolute", "--git-common-dir" })
+  local repo = common and common:gsub("/%.git/?$", "") or here
+  local name = repo:match("([^/]+)$") or "repo"
+  local parent = repo:match("^(.*)/[^/]+$") or repo
+  return here, repo, name, parent
+end
+
+M.git = git
+M.tilde = tilde
+M.list_worktrees = list_worktrees
+M.open_tab = open_tab
+M.repo_here = repo_here
+
 rex.action({
   name = "worktree_palette",
   title = "Git: Worktrees…",
@@ -130,19 +157,7 @@ rex.action({
   category = "Git",
   keywords = "wt worktree branch agent claude copilot",
   run = function(ctx)
-    local here = focused_dir()
-    if not here then
-      error(
-        "worktree palette: Rex doesn't know this pane's folder yet; run `exec zsh` in it (or open a new pane) and try again"
-      )
-    end
-    if not git(here, { "rev-parse", "--is-inside-work-tree" }) then
-      error("worktree palette: " .. tilde(here) .. " isn't in a git repo")
-    end
-    local common = git(here, { "rev-parse", "--path-format=absolute", "--git-common-dir" })
-    local repo = common and common:gsub("/%.git/?$", "") or here
-    local name = repo:match("([^/]+)$") or "repo"
-    local parent = repo:match("^(.*)/[^/]+$") or repo
+    local here, repo, name, parent = M.repo_here("worktree palette")
 
     local list, err = list_worktrees(repo)
     if not list then
@@ -229,3 +244,5 @@ rex.action({
     open_tab(ctx, dir, branch, start)
   end,
 })
+
+return M

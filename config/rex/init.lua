@@ -55,6 +55,11 @@ rex.bind(P .. "space", "client.palette.toggle")
 require("worktrees")
 rex.bind(P .. "shift+g", "worktree_palette")
 
+-- GitHub issues: pick one, and it gets its own worktree and an agent told to
+-- work on it (issues.lua, built on worktrees.lua's helpers).
+require("issues")
+rex.bind(P .. "shift+i", "issue_palette")
+
 -- Resize: Ctrl+B then r, then h j k l; Esc or Enter to finish
 rex.bind(P .. "r", "client.mode.enter", { name = "resize_pane" })
 rex.bind("resize_pane/h", "pane.resize", { direction = "left", amount = 1 })
