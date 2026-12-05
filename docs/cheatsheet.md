@@ -11,7 +11,7 @@ REX, and HERDR on a spare (Ctrl+B, then…)       CLAUDE CODE
   v / - split  h j k l move  z zoom             Esc stop       Esc Esc rewind
   x close pane c new tab  n / p / 1-9 tabs      Shift+Tab mode @file mention
   w sessions   ? or Space palette  r resize     !cmd shell     /clear /compact
-  Rex: Cmd+K sessions, Cmd+Q leaves it running  /skills /mcp /permissions /hooks
+  Rex: Shift+G worktrees  Cmd+K sessions        /skills /mcp /permissions /hooks
   herdr: q detach  Shift+N  Alt+G lazygit
 
 AEROSPACE (M2; Alt = Option = right Cmd) SHELL
@@ -30,7 +30,7 @@ WORKSPACES   T terminal · C code · D data · B browser · W work (Chrome + Tea
 KEYBOARD (Karabiner on the M2; on the spares, keyd does the Caps Lock lines)
   Caps Lock   tap = Esc, hold = Ctrl       Right Cmd = Option (Alt)
   Ctrl+H/J/K/L = arrow keys, everywhere    Left Cmd unchanged
-  Caps+Tab / Caps+Shift+Tab = next / previous tab (Chrome, most apps)
+  Caps+Tab / Caps+Shift+Tab = next / previous tab (Chrome, Rex, most apps)
 
 NEOVIM   (Space = leader; press it and wait for the key-hint popup)
   Space Space  find files     Space /  search text   Space e  file tree

@@ -38,6 +38,14 @@ wt <branch> [claude|copilot|gemini|none] [base]
 - **Anywhere else:** creates `../<repo>--<branch>`, moves you there, and starts the agent in the current shell.
 - If the branch already has a worktree, `wt` uses that one instead of making another.
 
+**In Rex, without typing a command: the worktree palette.** Press `Ctrl+B` then `Shift+G` (herdr's worktree key), or pick **Git: Worktrees…** in the command palette (`Shift+Cmd+P`), in a pane inside the repo:
+
+1. A list of the repo's worktrees appears: each branch, with its folder; the main checkout comes first. Pick one, or **type a branch name that isn't listed** to create it, as a new worktree next to the repo (`../<repo>--<branch>`) branched from the commit you're on, like `wt`.
+2. Then pick what to start: **Claude**, **Copilot**, **Just a shell**, or, for a worktree that already existed, **Claude, continuing its last conversation**.
+3. It opens as a new tab named after the branch. The agent runs in a normal shell, so when it exits you're at a prompt in the worktree.
+
+It lives in `config/rex/worktrees.lua`. If it says Rex doesn't know the pane's folder, run `exec zsh` in that pane (older shells don't report their folder yet) and try again.
+
 ## The life of a worktree
 
 ```mermaid
@@ -92,7 +100,7 @@ flowchart TD
 
 | You want to | Keys |
 |---|---|
-| Switch tab | click it in the list, or `Ctrl+B` `n` / `p` / `1`–`9` |
+| Switch tab | `Caps+Tab` / `Caps+Shift+Tab`, click it in the list, or `Ctrl+B` `n` / `p` / `1`–`9` |
 | Open a shell next to the agent | `Ctrl+B` `v` (splits right, in the same folder) |
 | Move between panes | `Ctrl+B` `h`/`j`/`k`/`l`, or click |
 | Close a pane, then its tab | `Ctrl+B` `x` (or `Cmd+W`) |
