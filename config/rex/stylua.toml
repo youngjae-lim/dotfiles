@@ -1,0 +1,4 @@
+# StyLua formatting for this folder (scripts/check.sh runs it). Rex ignores this file.
+indent_type = "Spaces"
+indent_width = 2
+column_width = 120

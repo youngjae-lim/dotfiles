@@ -50,6 +50,7 @@ On the Ubuntu spares it's three layers, as it was on the M2 before Rex: Ubuntu's
 | Text smaller / bigger / normal (**temporary**) | `Cmd+-` / `Cmd+=` / `Cmd+0` |
 | New line in an agent prompt (instead of sending) | `Shift+Enter` |
 | A worktree tab with an agent | `Ctrl+B Shift+G` (pick or type a branch, then the agent), or `wt <branch>` ([chapter 6](06-worktrees.md)) |
+| A tab for a GitHub issue, with an agent on it | `Ctrl+B Shift+I` (pick the issue, then the agent; [chapter 6](06-worktrees.md)) |
 | A project tab | `tt` |
 | Leave, keeping everything running | Close the window, or quit Rex (`Cmd+Q`) |
 
@@ -61,7 +62,7 @@ On the Ubuntu spares it's three layers, as it was on the M2 before Rex: Ubuntu's
 3. Quit Rex completely (`Cmd+Q`), then `Alt+Enter` again. Both panes are still there, Claude included.
 
 **Config** comes in two parts, because Rex keeps some settings itself:
-- **Keys and actions:** `config/rex/init.lua` (plus `worktrees.lua`, the worktree palette), linked to `~/.config/rex` (lane 2, like Neovim, [chapter 2](02-chezmoi-basics.md)). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `Alt+letter` belongs to AeroSpace, so keep Alt keys out of it.
+- **Keys and actions:** `config/rex/init.lua` (plus `worktrees.lua` and `issues.lua`, the worktree and issue palettes), linked to `~/.config/rex` (lane 2, like Neovim, [chapter 2](02-chezmoi-basics.md)). Rex doesn't watch the file: after an edit, `rex config check`, then `rex config reload`. `Alt+letter` belongs to AeroSpace, so keep Alt keys out of it.
 - **App settings** (theme, font, tab layout, Remote Control): Rex's Settings window (or search the command palette). Rex saves them in macOS's settings for `com.superlogical.rex`, not in `init.lua`, so the dotfiles keep a copy in `run_onchange_after_40-rex-settings.sh.tmpl` and write it back on a new Mac. Today: themes phosphor-archive (dark) and merino-light, Iosevka Charon Mono 12, vertical tabs, sidebar on the left. **Changed one and want to keep it?** `defaults read com.superlogical.rex <name>`, then update the value in that script.
 
 **Setup the dotfiles do for you**
@@ -71,7 +72,7 @@ On the Ubuntu spares it's three layers, as it was on the M2 before Rex: Ubuntu's
 - **Agents:** `chezmoi apply` runs `rex skill setup`: Claude Code gets Rex's skill (in the shared `~/.agents/skills/rex`) and a hook that tells each new session it's in Rex. `rex skill status` says if it needs redoing.
 - **Notifications:** clicking an agent's "needs you" notification brings Rex forward.
 - **`wt` and `tt`** notice they're in Rex from the `REX_BLOCK` variable Rex sets in its terminals.
-- **Your folder:** zsh tells the terminal which folder you're in at every `cd` (a standard signal called OSC 7, in `prompt.zsh`). Rex uses it to open splits in the same folder and for the worktree palette.
+- **Your folder:** zsh tells the terminal which folder you're in at every `cd` (a standard signal called OSC 7, in `prompt.zsh`). Rex uses it to open splits in the same folder and for the worktree and issue palettes.
 
 **When it breaks**
 - **Rex stops responding** (spinning cursor): Force Quit it (`Option+Cmd+Esc`) and reopen. Your sessions live in the server, so they survive. `rex server status` checks the server, `rex server logs | tail -40` shows what it was doing. Note the last keys you pressed: it's a beta.
