@@ -12,9 +12,12 @@ local wt = require("worktrees")
 local LIMIT = 100 -- issues listed; type a number to reach older ones
 
 -- One line per issue: number, title, labels, assignees, tab-separated.
+-- TSV formats one issue (gh issue view); LIST_TSV goes through a list of them
+-- (gh issue list).
 local FIELDS = "number,title,labels,assignees"
 local TSV = '[(.number | tostring), .title, ([.labels[].name] | join(", ")),'
   .. ' ([.assignees[].login] | join(", "))] | @tsv'
+local LIST_TSV = ".[] | " .. TSV
 
 -- Run gh in dir. Rex starts programs with the system PATH, which doesn't
 -- include Homebrew's folder, so add it. Returns the trimmed output, or nil
@@ -93,7 +96,7 @@ rex.action({
     local here, repo, name, parent = wt.repo_here("issue palette")
 
     local out, err =
-      gh(repo, { "issue", "list", "--state", "open", "--limit", tostring(LIMIT), "--json", FIELDS, "--jq", TSV })
+      gh(repo, { "issue", "list", "--state", "open", "--limit", tostring(LIMIT), "--json", FIELDS, "--jq", LIST_TSV })
     if not out then
       error("issue palette: " .. tostring(err))
     end
