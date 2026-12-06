@@ -30,7 +30,7 @@ flowchart TB
 `wt` creates a worktree and starts an agent in it, in one step:
 
 ```
-wt <branch> [claude|copilot|gemini|none] [base]
+wt <branch> [claude|copilot|none] [base]
 ```
 
 - **In Rex** (the M2, [chapter 4](04-terminal.md)): creates `../<repo>--<branch>` next to the repo and opens it as a **new tab** named after the branch, with the agent running (Claude by default). When the agent exits, the tab stays as a shell there. `wt <branch> none` opens just the shell.
@@ -133,7 +133,7 @@ exec zsh                                # only if this pane is old: loads the cu
 ### 2. Create the agent's worktree
 
 ```sh
-wt feat/copilot-mix                     # Claude; or: wt feat/x copilot / none (gemini can't sign in, chapter 5)
+wt feat/copilot-mix                     # Claude; or: wt feat/x copilot / none
 ```
 
 **Expect:** a new tab named after the branch, Rex switched to it, and Claude starting in `~/Dotfiles--feat-copilot-mix`, next to `~/Dotfiles`. Your `~/Dotfiles` stays on `main`, untouched.

@@ -21,7 +21,7 @@ scrollback-limit = 100000000
 copy-on-select = clipboard
 shell-integration-features = cursor,sudo,title
 
-# Shift+Enter inserts a newline in agent prompts (Claude Code, Copilot, Gemini).
+# Shift+Enter inserts a newline in agent prompts (Claude Code, Copilot).
 keybind = shift+enter=text:\x1b\r
 
 # Desktop notification when a program rings the bell / sends OSC 9/777.

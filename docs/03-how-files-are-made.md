@@ -50,12 +50,12 @@ To see what the *other* kind of computer would get, pretend to be it: add `--ove
 
 **What it is.** Some settings are written **once** and turned into **several** files. You edit the one source; chezmoi writes all the outputs. These are lane 3 from [chapter 1](01-big-picture.md#three-ways-a-file-gets-to-your-home-folder).
 
-**Why.** Claude, Copilot, Gemini and VS Code each want their settings in a different file and format. Keeping four copies in step by hand is how mistakes creep in.
+**Why.** Claude, Copilot and VS Code each want their settings in a different file and format. Keeping three copies in step by hand is how mistakes creep in.
 
 | You want to change… | Edit this one file | It generates | Then |
 |---|---|---|---|
-| What agents know about you and how they work | `home/.chezmoitemplates/agents.md` | `~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`, `~/.gemini/GEMINI.md` | `apply`, start a **new** agent session |
-| What agents may run, which files are secret, and MCP servers | `home/.chezmoidata/agents.yaml` | Claude and Gemini settings, Gemini policy, Copilot MCP config, VS Code `mcp.json`, Claude's secret-guard hook, the `copilot` wrapper in `agents.zsh` | `scripts/check.sh`, `apply`, `exec zsh`, start a **new** agent session |
+| What agents know about you and how they work | `home/.chezmoitemplates/agents.md` | `~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md` | `apply`, start a **new** agent session |
+| What agents may run, which files are secret, and MCP servers | `home/.chezmoidata/agents.yaml` | Claude's settings, Copilot's MCP config, VS Code's `mcp.json`, Claude's secret-guard hook, the `copilot` wrapper in `agents.zsh` | `scripts/check.sh`, `apply`, `exec zsh`, start a **new** agent session |
 | A skill | `home/dot_agents/skills/<name>/SKILL.md` | `~/.agents/skills/<name>/` | `apply`, start a new agent session |
 
 **Never edit the outputs.** They're rewritten on the next apply. [Chapter 5](05-ai-agents.md) explains `agents.yaml` in detail.
@@ -76,7 +76,7 @@ flowchart LR
     classDef output fill:#dcfce7,stroke:#15803d,color:#052e16
 ```
 
-Files that work this way: Claude's and Gemini's settings, Copilot's MCP config, VS Code's `mcp.json`.
+Files that work this way: Claude's settings, Copilot's MCP config, VS Code's `mcp.json`.
 
 Three rules follow from this:
 

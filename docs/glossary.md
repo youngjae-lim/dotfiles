@@ -5,10 +5,10 @@
 Every term these docs use, in plain words, alphabetically. The chapter in brackets is where it's explained in context.
 
 ### Agent (AI coding agent)
-An AI you talk to in the terminal that can also *act*: read and edit files and run commands, such as your tests. Here: Claude Code, Copilot CLI and Gemini CLI. ([Chapter 5](05-ai-agents.md))
+An AI you talk to in the terminal that can also *act*: read and edit files and run commands, such as your tests. Here: Claude Code and Copilot CLI. ([Chapter 5](05-ai-agents.md))
 
 ### `AGENTS.md`
-A file at the root of a project with instructions for AI agents working in it: how to run its tests, rules to follow. All three agents read it. `agents-init` writes a first version for you. ([Chapter 5](05-ai-agents.md#project-level-instructions-agentsmd))
+A file at the root of a project with instructions for AI agents working in it: how to run its tests, rules to follow. Both agents read it. `agents-init` writes a first version for you. ([Chapter 5](05-ai-agents.md#project-level-instructions-agentsmd))
 
 ### `agents.yaml`
 The one file (`home/.chezmoidata/agents.yaml`) that holds the rules for every AI agent: which commands they may run, which files are secret, and which MCP servers they get. chezmoi turns it into each agent's own settings. ([Chapter 5](05-ai-agents.md))
@@ -74,7 +74,7 @@ A named value every program can read, like `EDITOR=nvim`. Set in `home/dot_confi
 A block at the top of a markdown file, between two `---` lines, with facts about it: title, date, tags, and here `public: true/false`. pandoc and website tools read it. ([Chapter 12](12-notes.md#what-a-note-looks-like))
 
 ### Generated file
-A file chezmoi builds from another source file, such as the four agents' settings from `agents.yaml`. Edit the source, never the output. ([Chapter 3](03-how-files-are-made.md#generated-files))
+A file chezmoi builds from another source file, such as the agents' settings from `agents.yaml`. Edit the source, never the output. ([Chapter 3](03-how-files-are-made.md#generated-files))
 
 ### git
 The tool that tracks a folder's history: every change, who made it and why. `~/Dotfiles` is a git repo.

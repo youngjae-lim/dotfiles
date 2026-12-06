@@ -130,7 +130,6 @@ MSG
 Done. Next:
   1. Log out and back in (or reconnect SSH) so zsh starts.
   2. Sign in once each: gh auth login · claude · copilot
-     (gemini can't sign in with a personal Google account any more)
   3. Tailscale, if this machine is new to it: sudo tailscale up
   4. 1Password, for drive-backup restore:
        with a desktop: open 1Password and sign in; Settings → Security →

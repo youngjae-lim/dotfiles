@@ -158,7 +158,7 @@ _wt_dir() {
   print -r -- "$dir"
 }
 
-# wt <branch> [claude|copilot|gemini|none] [base-ref]
+# wt <branch> [claude|copilot|none] [base-ref]
 # Create a git worktree for <branch> and start an agent in it.
 # Inside Rex: a new Rex tab named <branch> in ../<repo>--<branch>, agent
 #   running; when the agent exits, the tab stays as a shell.
@@ -173,7 +173,7 @@ wt() {
   esac
   local branch=$1 kind=${2:-claude} base=${3:-HEAD}
   if [[ -z $branch ]]; then
-    echo "usage: wt <branch> [claude|copilot|gemini|none] [base-ref]"
+    echo "usage: wt <branch> [claude|copilot|none] [base-ref]"
     echo "       wt ls | wt rm <branch> [--force] | wt prune"
     return 1
   fi
