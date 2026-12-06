@@ -9,11 +9,11 @@ Youngjae's macOS dotfiles, managed by **chezmoi**. The same repo sets up spare *
 | Path | Purpose |
 |---|---|
 | `home/` | chezmoi source state (`.chezmoiroot`). `dot_x` → `~/.x`, `private_` → 0600/0700, `executable_` → +x, `*.tmpl` → Go templates, `symlink_*` → symlinks, `modify_*` → scripts that rewrite an existing file. |
-| `home/.chezmoidata/agents.yaml` | **Single source** for agent permissions, secret paths and MCP servers (`http` or `stdio`). Rendered into Claude, Copilot, Gemini and VS Code configs, and the Claude secret-guard hook. |
-| `home/.chezmoitemplates/agents.md` | Global agent instructions → `~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`, `~/.gemini/GEMINI.md`. |
+| `home/.chezmoidata/agents.yaml` | **Single source** for agent permissions, secret paths and MCP servers (`http` or `stdio`). Rendered into Claude, Copilot and VS Code configs, and the Claude secret-guard hook. |
+| `home/.chezmoitemplates/agents.md` | Global agent instructions → `~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`. |
 | `home/.chezmoitemplates/merge-json.sh` | Body of `modify_*.json` scripts: deep-merges managed keys into app-owned JSON. `owned` keys (e.g. `mcpServers`) are replaced wholesale so removals propagate. |
 | `home/dot_claude/hooks/dotfiles/` | Claude Code hooks: `guard-secrets.sh` (PreToolUse, blocks denyPaths) and `notify.sh` (macOS notification when Claude waits on you). Registered in `modify_settings.json.tmpl`, merged so other tools' hooks (herdr) survive. |
-| `home/dot_agents/skills/` | Agent skills → `~/.agents/skills` (Copilot + Gemini read it; `~/.claude/skills` symlinks to it). |
+| `home/dot_agents/skills/` | Agent skills → `~/.agents/skills` (Copilot reads it; `~/.claude/skills` symlinks to it). |
 | `home/.chezmoiscripts/` | `run_onchange_*` scripts: brew bundle, mise install, agent integrations (herdr, `rex skill setup`, Claude MCP), Rex's app settings (Mac), and the spares' font, keyd, GNOME keys and log caps. |
 | `config/nvim/` | Neovim config on 0.12's built-in `vim.pack` (no LazyVim). Plugins listed only in `lua/config/pack.lua`; language tools come from mise, never Mason. See `docs/11-neovim.md`. |
 | `config/` | Configs that apps rewrite themselves (nvim, karabiner, VS Code settings/keybindings). `~` symlinks **into** this dir, so in-app edits appear in `git diff`. VS Code's `mcp.json` is the exception: generated from `agents.yaml`. `config/keyd/` is copied, not linked: a Linux-only chezmoi script installs it into `/etc/keyd/` on the Ubuntu spares. |

@@ -3,8 +3,8 @@
 #
 # Detects the stack (Go, Laravel/PHP, Node, Python, Make) and writes the
 # repo's real build/test/lint/format commands, so every agent (Claude,
-# Copilot, Gemini) starts a session knowing how to verify its work.
-# Copilot and Gemini read AGENTS.md directly; CLAUDE.md just imports it.
+# Copilot) starts a session knowing how to verify its work.
+# Copilot reads AGENTS.md directly; CLAUDE.md just imports it.
 #
 # usage: agents-init [--print] [--force]
 #   --print   write AGENTS.md to stdout instead of creating files

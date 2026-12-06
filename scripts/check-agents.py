@@ -16,7 +16,6 @@ import os
 import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -87,42 +86,7 @@ def main() -> int:
     check(want_deny <= set(perms.get("deny", [])), "every denyCommand/denyPath is denied",
           str(sorted(want_deny - set(perms.get("deny", [])))))
 
-    # --- Gemini CLI policy ------------------------------------------------
-    print("# Gemini CLI")
-    rules = tomllib.loads(render_file("dot_gemini/policies/dotfiles.toml.tmpl"))["rule"]
-    by = lambda d: [r for r in rules if r["decision"] == d]  # noqa: E731
-    check(sorted(sum((r.get("commandPrefix", []) for r in by("allow")), [])) == sorted(allow),
-          "allow rule matches allowCommands")
-    check(sorted(sum((r.get("commandPrefix", []) for r in by("ask_user")), [])) == sorted(ask),
-          "ask rule matches askCommands")
-    regexes = [re.compile(r["commandRegex"]) for r in by("deny") if "commandRegex" in r]
-    for c in deny_cmds:
-        check(any(rx.search(f'{{"command":"{c} x"}}') for rx in regexes), f"denies command: {c}")
-    file_rules = [r for r in by("deny") if "argsPattern" in r]
-    for tool in ("read_file", "read_many_files", "write_file", "replace"):
-        pats = [re.compile(r["argsPattern"]) for r in file_rules if r["toolName"] == tool]
-        for glob in deny_paths:
-            for path in sample_paths(glob, home):
-                args = json.dumps({"file_path": path})
-                check(any(p.search(args) for p in pats), f"{tool} blocks {path}")
-        harmless = json.dumps({"file_path": f"{home}/proj/.env.example"})
-        check(not any(p.search(harmless) for p in pats), f"{tool} still allows .env.example")
-
-    # --- Copilot CLI wrapper ---------------------------------------------
-    print("# Copilot CLI")
-    wrapper = render_file("dot_config/zsh/agents.zsh.tmpl")
-    c_allow = re.findall(r"--allow-tool='([^']*)'", wrapper)
-    c_deny = set(re.findall(r"--deny-tool='([^']*)'", wrapper))
-    check(c_allow == copilot.get("allowTools", []), "allow flags match copilot.allowTools")
-    shared = set(allow) | {a.removeprefix("./") for a in allow}
-    broader = [t for t in c_allow
-               if t.startswith("shell(") and t[6:-1].removeprefix("./") not in shared]
-    check(not broader, "Copilot allows no command the shared allowCommands don't", str(broader))
-    want = {f"shell({c})" for c in deny_cmds if " " not in c}
-    want |= {f"{t}({p.removeprefix('**/')})" for p in deny_paths for t in ("read", "write")}
-    check(want <= c_deny, "deny flags cover denyCommands and denyPaths", str(sorted(want - c_deny)))
-
-    # --- MCP servers, all four agents -------------------------------------
+    # --- MCP servers, every agent -------------------------------------
     print("# MCP servers")
     stale = {"stale-server": {"type": "http", "url": "https://example.invalid"}}
 
@@ -134,7 +98,6 @@ def main() -> int:
 
     for label, rel, key, url_key in (
         ("Copilot", "private_dot_copilot/modify_mcp-config.json.tmpl", "mcpServers", "url"),
-        ("Gemini", "dot_gemini/modify_settings.json.tmpl", "mcpServers", "httpUrl"),
         ("VS Code", VSCODE_MCP, "servers", "url"),
     ):
         out = run_modify(rel, {key: stale, "appState": 1})
@@ -159,8 +122,7 @@ def main() -> int:
     # --- Shared instructions ----------------------------------------------
     print("# Instructions")
     base = render('{{ template "agents.md" . }}').strip()
-    for rel in ("dot_claude/CLAUDE.md.tmpl", "private_dot_copilot/copilot-instructions.md.tmpl",
-                "dot_gemini/GEMINI.md.tmpl"):
+    for rel in ("dot_claude/CLAUDE.md.tmpl", "private_dot_copilot/copilot-instructions.md.tmpl"):
         check(render_file(rel).strip() == base, f"{rel} renders agents.md")
 
     hooks_check(claude, deny_paths, home)

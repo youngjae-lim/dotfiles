@@ -95,7 +95,7 @@ If the popup appears on a command that shouldn't need it (`git`, `check.sh`), so
 flowchart TD
     S["secrets.zsh<br/>export API_KEY=…"]:::source --> Z["your zsh<br/>(has API_KEY)"]:::step
     Z --> N["nvim"]:::output
-    Z --> A["claude / copilot / gemini<br/>(has API_KEY)"]:::warn
+    Z --> A["claude / copilot<br/>(has API_KEY)"]:::warn
     Z --> H["herdr, on a spare<br/>(has API_KEY)"]:::step
     H --> P["every herdr pane<br/>(has API_KEY)"]:::warn
     Z --> E["exec zsh<br/>(still has API_KEY)"]:::warn

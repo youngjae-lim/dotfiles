@@ -10,7 +10,6 @@
 
 # --- Agents & terminal workflow ---
 brew "herdr"
-brew "gemini-cli"
 
 # --- Core CLI ---
 brew "git"

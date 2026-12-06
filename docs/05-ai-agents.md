@@ -4,19 +4,21 @@
 
 > **AI coding agent**: an AI you talk to in the terminal that can also *act*: read your files, edit them, and run commands such as tests. You describe the goal; it works in steps and asks before doing anything risky.
 
-You have three agents that run in the terminal, plus Copilot inside VS Code. They're **interchangeable for most work**. Pick one as your main tool (Claude Code is a good default) and use the others for a second opinion or when you run out of quota.
+You have two agents that run in the terminal, plus Copilot inside VS Code. They're **interchangeable for most work**. Claude Code is your main tool; use Copilot for a second opinion, for GitHub work, or when you run out of quota.
 
-| | Claude Code | GitHub Copilot CLI | Gemini CLI |
-|---|---|---|---|
-| Start | `claude` | `copilot` | `gemini` |
-| Good at | Long multi-file changes, careful reasoning | GitHub work (PRs, issues, Actions), choosing among many models | Big context, quick questions |
-| One-shot (no chat) | `claude -p "..."` | `copilot -p "..."`, or your `?? question` | `gemini -p "..."` |
+| | Claude Code | GitHub Copilot CLI |
+|---|---|---|
+| Start | `claude` | `copilot` |
+| Good at | Long multi-file changes, careful reasoning | GitHub work (PRs, issues, Actions), choosing among many models |
+| One-shot (no chat) | `claude -p "..."` | `copilot -p "..."`, or your `?? question` |
 
-> **Gemini can't sign in with a personal Google account any more.** Google stopped serving Gemini CLI to free, Google AI Pro and Ultra accounts in June 2026; signing in fails with "This client is no longer supported for Gemini Code Assist for individuals". Its replacement is **Antigravity CLI** (`agy`). Gemini's settings are still generated here, so it works again with a paid Gemini API key, and the shared rules are ready if you switch to Antigravity. Until you decide, use Claude and Copilot.
+> **Why there's no Gemini.** Google stopped serving Gemini CLI to personal Google accounts (free, Google AI Pro and Ultra) in June 2026, so it can't use a Google AI Pro plan; the dotfiles dropped it in December 2026. Google's replacement for Pro is **Antigravity CLI** (`agy`). It isn't set up here. To try it, install it by hand (`brew install --cask antigravity-cli`) and keep it away from repos with secrets: it doesn't get the secret-file rules below until it's added to `agents.yaml`.
+>
+> **Clearing out the old Gemini** (once per computer set up before December 2026, the M2 and both spares): `brew uninstall gemini-cli` removes the program. Its settings and old Google sign-in stay in `~/.gemini`; delete that folder with `rm -rf ~/.gemini`, unless you've started trying `agy`, which keeps its own settings in there too.
 
 > **CLI** (command-line interface): a program you use by typing in the terminal, as opposed to clicking in a window.
 
-## What all four share
+## What they all share
 
 Everything below is set up once, in this repo, and given to every agent:
 
@@ -38,7 +40,7 @@ Twenty of the skills come from [emilkowalski/skills](https://github.com/emilkowa
 - Their examples are React. Sections headed **"(local addition)"**, and the file `emil-design-eng/STACKS.md`, translate them to Svelte 5, Astro, htmx, Blade/Livewire and LiveView. Everything else is Emil's text, unchanged, except `ask-sonner`'s description, which also names svelte-sonner so agents pick it in Svelte projects.
 - **Updating:** download the new version, copy the folders over, then put the "(local addition)" sections and `STACKS.md` back. `git diff` shows exactly what to restore.
 
-### One file, four agents
+### One file, every agent
 
 Each agent wants its settings in its own file and format. You write them once in `agents.yaml`, and chezmoi translates ([chapter 3](03-how-files-are-made.md#generated-files)):
 
@@ -47,9 +49,8 @@ flowchart LR
     Y["agents.yaml<br/>permissions, secret paths,<br/>MCP servers"]:::source --> CZ["chezmoi apply"]:::step
     CZ --> C["Claude Code<br/>~/.claude/settings.json<br/>+ secret-guard hook + MCP"]:::agent
     CZ --> P["Copilot CLI<br/>copilot wrapper in agents.zsh<br/>+ ~/.copilot/mcp-config.json"]:::agent
-    CZ --> G["Gemini CLI<br/>~/.gemini/settings.json<br/>+ policies/dotfiles.toml"]:::agent
     CZ --> V["VS Code<br/>mcp.json"]:::agent
-    CHECK["scripts/check.sh<br/>proves all four agree"]:::secret -.-> Y
+    CHECK["scripts/check.sh<br/>proves they all agree"]:::secret -.-> Y
     classDef source fill:#dbeafe,stroke:#1d4ed8,color:#0b1b3f
     classDef step fill:#f1f5f9,stroke:#64748b,color:#1e293b
     classDef agent fill:#ffedd5,stroke:#c2410c,color:#431407
@@ -58,16 +59,16 @@ flowchart LR
 
 **Not every list reaches every agent.** Each agent supports different kinds of settings, so each list in `agents.yaml` goes only where it can be expressed:
 
-| List in `agents.yaml` | Claude Code | Gemini CLI | Copilot CLI | VS Code |
-|---|---|---|---|---|
-| `allowCommands` (run without asking) | ✅ `Bash(mix test:*)` | ✅ `commandPrefix` | ❌ no settings file for it | ❌ |
-| `askCommands` (always ask) | ✅ | ✅ | ❌ (it asks anyway) | ❌ |
-| `denyCommands` (never) | ✅ | ✅ | single-word ones only (`sudo`, `op`) | ❌ |
-| `denyPaths` (never read or write) | ✅ + guard hook | ✅ | ✅ | ❌ |
-| `copilot.allowTools` | | | ✅ via the `copilot` wrapper | |
-| `mcpServers` (extra tools) | ✅ | ✅ | ✅ | ✅ |
+| List in `agents.yaml` | Claude Code | Copilot CLI | VS Code |
+|---|---|---|---|
+| `allowCommands` (run without asking) | ✅ `Bash(mix test:*)` | ❌ no settings file for it | ❌ |
+| `askCommands` (always ask) | ✅ | ❌ (it asks anyway) | ❌ |
+| `denyCommands` (never) | ✅ | single-word ones only (`sudo`, `op`) | ❌ |
+| `denyPaths` (never read or write) | ✅ + guard hook | ✅ | ❌ |
+| `copilot.allowTools` | | ✅ via the `copilot` wrapper | |
+| `mcpServers` (extra tools) | ✅ | ✅ | ✅ |
 
-So **allowing a command for Copilot too** means adding it in two places: `allowCommands` (for Claude and Gemini) and `copilot.allowTools` as `shell(mix test)`. Copilot matches the command plus one more word, so `shell(mix test)` covers `mix test` and `mix test --failed`. To see where a change lands before applying it, run `chezmoi diff`: only the files that change are listed.
+So **allowing a command for Copilot too** means adding it in two places: `allowCommands` (for Claude) and `copilot.allowTools` as `shell(mix test)`. Copilot matches the command plus one more word, so `shell(mix test)` covers `mix test` and `mix test --failed`. To see where a change lands before applying it, run `chezmoi diff`: only the files that change are listed.
 
 **After changing `agents.yaml`**, run `scripts/check.sh`. It builds every agent's settings from the file and fails if any of them disagree with it, so a rule can't quietly go missing for one agent. Then `chezmoi apply`, `exec zsh`, and start a new agent session.
 
@@ -142,7 +143,7 @@ It prints a "Blocked…" message and `exit=2`, the code that tells Claude to sto
 | Shrink a long conversation | `/compact` |
 | See skills / MCP / permissions / hooks | `/skills`, `/mcp`, `/permissions`, `/hooks` |
 | How full is the context? | `/context` |
-| Create a project `CLAUDE.md` | `/init` (but prefer `agents-init`, below, which works for all three agents) |
+| Create a project `CLAUDE.md` | `/init` (but prefer `agents-init`, below, which works for both agents) |
 
 > **Context**: everything the agent currently "has in mind": your messages, files it read, command output. It has a size limit; `/compact` and `/clear` free it up.
 
@@ -160,13 +161,11 @@ It prints a "Blocked…" message and `exit=2`, the code that tells Claude to sto
 | Skills / MCP / instructions | `/skills`, `/mcp`, `/instructions` |
 | Resume an old session | `copilot --resume`, or `/resume` |
 
-**Gemini CLI**: `/help`, `/skills list`, `/mcp`. It asks before editing until you **trust the folder** (it offers when you start in a new folder).
-
 **Your shortcut:** `?? <question>` asks Copilot a quick question and runs nothing. Try `?? find files bigger than 1GB`.
 
 ## Project-level instructions: `AGENTS.md`
 
-Your global instructions apply everywhere. For rules that belong to **one project** ("use Pest, not PHPUnit"; "run `make test`"), add an `AGENTS.md` file at the project's root. All three agents read it.
+Your global instructions apply everywhere. For rules that belong to **one project** ("use Pest, not PHPUnit"; "run `make test`"), add an `AGENTS.md` file at the project's root. Both agents read it.
 
 The quickest way to start one:
 ```sh
@@ -189,7 +188,7 @@ mcpServers:
     command: uvx
     args: [some-mcp-package]
 ```
-Then `scripts/check.sh` and `chezmoi apply`. All four agents get it. Deleting an entry removes it from all four on the next apply. **Never put secrets in this file**: the repo is public.
+Then `scripts/check.sh` and `chezmoi apply`. Claude, Copilot and VS Code all get it. Deleting an entry removes it from all of them on the next apply. **Never put secrets in this file**: the repo is public.
 
 ## Try it (15 min)
 

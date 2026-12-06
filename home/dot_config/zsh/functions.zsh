@@ -82,7 +82,7 @@ updater() {
       homebrew)       brew update && brew upgrade && brew cleanup
                       (( $+commands[zathura-link-plugins] )) && zathura-link-plugins ;;
       'mise runtimes') mise upgrade ;;
-      'agent CLIs')   claude update; brew upgrade gemini-cli
+      'agent CLIs')   claude update
                       # Copilot: a cask on the Mac, its own install script on Linux
                       if [[ $OSTYPE == darwin* ]]; then brew upgrade --cask copilot-cli
                       else curl -fsSL https://gh.io/copilot-install | bash; fi ;;

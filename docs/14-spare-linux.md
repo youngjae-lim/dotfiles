@@ -22,7 +22,7 @@ flowchart LR
 |---|---|---|
 | zsh, prompt, aliases, `wt`, `updater` | ✓ | ✓ |
 | Neovim, mise and the language tools | ✓ | ✓ |
-| herdr, Claude Code, Copilot CLI, Gemini CLI, skills, permissions | ✓ | ✓ (Copilot from its own install script) |
+| herdr, Claude Code, Copilot CLI, skills, permissions | ✓ | ✓ (Copilot from its own install script) |
 | git, gh, lazygit, fzf, ripgrep, lf… (the Brewfile's shared part) | ✓ | ✓ |
 | `notes`, zathura | ✓ | ✓ with a desktop (zathura from apt) |
 | `drive-backup` | everything | `ls` and `restore` only (the drive belongs to the M2) |
@@ -57,7 +57,7 @@ It asks for your password, then, skipping anything already there:
 Then, once:
 
 1. Log out and back in (or reconnect SSH) so zsh starts.
-2. Sign in to each tool: `gh auth login`, `claude`, `copilot`. (Skip `gemini`: it can't sign in with a personal Google account any more, [chapter 5](05-ai-agents.md).)
+2. Sign in to each tool: `gh auth login`, `claude`, `copilot`.
 3. If the machine is new to Tailscale: `sudo tailscale up`.
 4. For `drive-backup restore`: with a desktop, open 1Password and sign in, turn on **Settings → Security → Unlock using system authentication** (on Linux the next setting depends on it), then **Settings → Developer → Integrate with 1Password CLI**. `op vault list` should then ask for your Ubuntu password and show the Dev vault. Over SSH only: `op account add` once, then `eval "$(op signin)"` before using it.
 5. **Terminal font**, with a desktop: open the terminal's menu (☰) → **Preferences**, turn off **Use System Font**, and pick **JetBrainsMono Nerd Font Mono**, size 11. Open a new window. Without this, Neovim's file tree and `eza` show boxes like `F4 60` instead of icons.
@@ -254,5 +254,4 @@ You don't have to remember to test on a spare: the GitHub check now also applies
 - **`brew bundle` reported failures**: run the command it prints, `brew bundle --file="$HOME/Dotfiles/Brewfile"`, to see which package failed.
 - **mise tools take ages**: some (the Go tools) are compiled on the machine. Let it finish; later updates are quicker.
 - **`op`: "No accounts configured"**, or **"Integrate with 1Password CLI" isn't there**: turn on Settings → Security → "Unlock using system authentication" first (step 4 of "Then, once" above). Answer `n` if `op` offers to add an account manually; that's the SSH-only route.
-- **`gemini` won't sign in** ("no longer supported for Gemini Code Assist for individuals"): not a Linux problem. Google stopped serving Gemini CLI to personal accounts in June 2026, on the Mac too; its replacement is Antigravity CLI.
 - **Copilot missing after `updater`**: on Linux it comes from `curl -fsSL https://gh.io/copilot-install | bash`, which `updater` runs for you under "agent CLIs".

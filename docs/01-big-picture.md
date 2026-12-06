@@ -69,7 +69,7 @@ flowchart TB
 |---|---|---|
 | **1. Copied** | zsh, git, herdr, AeroSpace, mise, your scripts (and Rex's app settings) | Edit in `~/Dotfiles/home/`, then run `chezmoi apply`. **Editing `~/.zshrc` directly doesn't stick**: the next apply overwrites it. |
 | **2. Linked** | Neovim, VS Code settings and keys, Karabiner | **Exactly like before.** Edit, save, done. No apply. |
-| **3. Generated** | Settings for Claude, Copilot, Gemini and VS Code's AI tools | Edit one file (`agents.yaml`), run `scripts/check.sh`, then `chezmoi apply`. Never edit the outputs. |
+| **3. Generated** | Settings for Claude, Copilot and VS Code's AI tools | Edit one file (`agents.yaml`), run `scripts/check.sh`, then `chezmoi apply`. Never edit the outputs. |
 
 > **Symlink** (symbolic link): a file that points at another file, like a shortcut. Opening `~/.config/nvim` really opens `~/Dotfiles/config/nvim`. That's why lane 2 needs no apply: there's only one real file.
 
@@ -105,7 +105,7 @@ The same picture in words, from the outside in:
 
 1. **AeroSpace** arranges your app windows side by side automatically. ([Chapter 9](09-desktop.md))
 2. **Rex** is the terminal app: the window where you type commands, with tabs and splits that **keep running when you close the window**. It also shows whether each AI agent is busy, done, or waiting for you. It replaced Ghostty (the window) and herdr (the sessions) on the M2 in December 2026; the Ubuntu spares still use herdr. ([Chapter 4](04-terminal.md))
-3. **AI agents** (Claude Code, Copilot CLI, and Gemini CLI, which can't sign in with a personal account any more) run in Rex panes. They all read the **same** instructions and safety rules. ([Chapter 5](05-ai-agents.md))
+3. **AI agents** (Claude Code and Copilot CLI) run in Rex panes. They both read the **same** instructions and safety rules. ([Chapter 5](05-ai-agents.md))
 4. **zsh** is your shell, the program that reads what you type. ([Chapter 4](04-terminal.md))
 5. **mise** puts the right versions of node, python and go on your path. ([Chapter 8](08-languages-and-tools.md))
 6. **chezmoi** writes all these tools' config files from `~/Dotfiles`. ([Chapters 2](02-chezmoi-basics.md) and [3](03-how-files-are-made.md))
@@ -133,7 +133,7 @@ The same picture in words, from the outside in:
 | Learn now | When you need it | Safe to ignore for a long time |
 |---|---|---|
 | The three lanes | How `modify_` files merge settings | How the merge works inside |
-| `chezmoi diff`, then `chezmoi apply` | Templates (`{{ … }}`) | Gemini's policy priorities |
+| `chezmoi diff`, then `chezmoi apply` | Templates (`{{ … }}`) | How each agent's settings file is laid out |
 | Where to edit zsh: `home/dot_config/zsh/` | `agents.yaml` | The hook and test scripts' internals |
 | `scripts/check.sh` before committing | Secrets via 1Password | The CI workflow |
 

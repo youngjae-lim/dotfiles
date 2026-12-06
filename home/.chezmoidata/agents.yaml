@@ -1,6 +1,5 @@
 # Single source of truth for AI agent policy. Rendered into:
-#   ~/.claude/settings.json (+ hooks), ~/.gemini/settings.json,
-#   ~/.gemini/policies/dotfiles.toml, ~/.copilot/mcp-config.json,
+#   ~/.claude/settings.json (+ hooks), ~/.copilot/mcp-config.json,
 #   VS Code's mcp.json and the `copilot` wrapper in ~/.config/zsh/agents.zsh.
 # After editing, run scripts/check.sh: it renders every agent's config and
 # fails if any of them disagrees with this file.
@@ -81,7 +80,7 @@ agents:
   #   **/<name>     that file name in any directory (may contain *)
   #   ~/<path>      one file under $HOME
   #   ~/<dir>/**    everything under a directory in $HOME
-  # Claude, Gemini, Copilot rules and the Claude secret-guard hook are all
+  # Claude and Copilot rules and the Claude secret-guard hook are all
   # derived from this list.
   denyPaths:
     - "**/.env"
@@ -128,7 +127,7 @@ agents:
     # denyPaths; list Copilot-only extras here.
     denyTools: []
 
-  # MCP servers shared by Claude Code, Copilot CLI, Gemini CLI and VS Code.
+  # MCP servers shared by Claude Code, Copilot CLI and VS Code.
   # This list is authoritative: a server removed here is removed from every
   # agent on the next `chezmoi apply`. Two types:
   #   type: http   + url

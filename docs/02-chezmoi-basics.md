@@ -129,7 +129,7 @@ The same thing as a table:
 | AeroSpace | `aerospace reload-config` |
 | tmux | `Ctrl+F` then `r` (your tmux prefix is `Ctrl+F`) |
 | git, mise | Takes effect on the next command |
-| Claude / Copilot / Gemini | Start a new session |
+| Claude / Copilot | Start a new session |
 | Hammerspoon | Menu-bar icon → Reload Config |
 
 ### If you're not sure, ask chezmoi
@@ -373,7 +373,7 @@ Step 5 above runs **one command that runs four checks**, so you don't have to re
 
 | Check | Catches | Matters when you change… |
 |---|---|---|
-| **Agent configs vs `agents.yaml`** | Claude, Copilot, Gemini or VS Code ending up with different rules: a missing secret rule, a wrong MCP server, a broken merge | `agents.yaml`, agent templates, hooks ([chapter 5](05-ai-agents.md)) |
+| **Agent configs vs `agents.yaml`** | Claude, Copilot or VS Code ending up with different rules: a missing secret rule, a wrong MCP server, a broken merge | `agents.yaml`, agent templates, hooks ([chapter 5](05-ai-agents.md)) |
 | **shellcheck** | Common bugs in shell scripts: unquoted variables, typos, commands that fail silently | `scripts/`, `~/.local/bin/` scripts, hooks, `install.sh` |
 | **stylua** | Lua files not formatted to the repo's style | Neovim and Hammerspoon config |
 | **gitleaks** | Anything that looks like a password, token or key | **Everything.** The repo is public, and a pushed secret should be treated as leaked even if you delete it later ([chapter 7](07-secrets.md)) |
