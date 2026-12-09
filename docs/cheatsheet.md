@@ -31,6 +31,7 @@ KEYBOARD (Karabiner on the M2; on the spares, keyd does the Caps Lock lines)
   Caps Lock   tap = Esc, hold = Ctrl       Right Cmd = Option (Alt)
   Ctrl+H/J/K/L = arrow keys, everywhere    Left Cmd unchanged
   Caps+Tab / Caps+Shift+Tab = next / previous tab (Chrome, Rex, most apps)
+  Alt+Space   launcher: type a few letters of an app or command, Enter (Hammerspoon)
 
 NEOVIM   (Space = leader; press it and wait for the key-hint popup)
   Space Space  find files     Space /  search text   Space e  file tree
