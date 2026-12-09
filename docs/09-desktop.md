@@ -109,13 +109,20 @@ after-startup-command = [
 
 **Changing its settings:** `home/dot_config/aerospace/aerospace.toml` (lane 1). [Chapter 2](02-chezmoi-basics.md#worked-example-change-a-setting-end-to-end) walks through a full change using this file as the example.
 
-**When it breaks**
+### When it breaks
+
 - **Empty gaps where windows should be.** Some windows are in a *different macOS Space*: either a window in macOS **native full screen** (the green button, or `Ctrl+Cmd+F`), or a window on a second macOS Desktop. AeroSpace still reserves room for them. Fix: open Mission Control (`Ctrl+↑`), take full-screen windows out of full screen with `Ctrl+Cmd+F`, and remove extra Desktops with the **×** on their thumbnails. Keep **one macOS Desktop per monitor**, and use `Alt+Shift+Enter` for full screen instead. `aerospace list-windows --workspace focused` shows every window AeroSpace thinks is on the current workspace.
 - **A window won't tile, and `Alt+/` does nothing.** The window is **floating**: AeroSpace floats windows it takes for dialogs or popups (Chrome's profile picker, for example), and a floating window isn't part of the tiles, so layout keys don't affect it. Check with `aerospace list-windows --workspace focused --format '%{app-name} | %{window-layout}'`: `floating` is the culprit, `h_tiles`/`v_tiles` are fine. Fix: click it, then `Alt+Shift+;` then `f`. If one app's windows *always* float, add `'layout tiling'` to its rule: `run = ['layout tiling', 'move-node-to-workspace W']`.
 - **A strange, nested layout.** On that workspace, `Alt+Shift+;` then `r` flattens it back to simple tiles.
 - An app opens on the wrong workspace: check its bundle ID with `aerospace list-apps` against the rules in `aerospace.toml`. An app with no rule opens wherever you are.
 - **No border.** Is it running? `pgrep -l borders`. If not, restart AeroSpace (see [Focus border](#focus-border)). JankyBorders draws with private macOS interfaces, so a big macOS update can stop it until a fix ships: `brew upgrade borders`.
 - Keys do nothing: grant **Accessibility** permission (System Settings → Privacy & Security → Accessibility → AeroSpace).
+- **"AeroSpace cannot respond to keyboard shortcuts while Secure Input is active."** Some app has a password field focused (or forgot to let go of one), and macOS hides your keys from every other app until it does; the launcher's `Alt+Space` stops working too. Find the app:
+  ```sh
+  pid=$(ioreg -l -w 0 | grep -o '"kCGSSessionSecureInputPID"=[0-9]*' | head -1 | cut -d= -f2)
+  [ -n "$pid" ] && ps -p "$pid" -o pid=,comm= || echo "Secure Input is off"
+  ```
+  Then leave or close its password field (in Chrome it can be a background tab, or a Claude in Chrome tab stopped at a sign-in page), or quit and reopen the app. If it names `loginwindow` or nothing obvious, lock the screen (`Ctrl+Cmd+Q`) and unlock it.
 - **A floating window hangs off the edge of a smaller screen** (1Password on the laptop's own screen, for example): AeroSpace doesn't size floating windows; the app reopens at the size it last had. Drag it to fit once there; the app remembers.
 - **The 32-inch goes dark when you close the lid**: the M2 isn't charging. Closed-lid use needs power (plus a keyboard and mouse).
 - A window shouldn't tile (e.g. a dialog): it floats automatically for System Settings, 1Password, Karabiner and Deskflow. To add more, add an `[[on-window-detected]]` rule to `aerospace.toml`.
@@ -136,7 +143,17 @@ after-startup-command = [
   To see what Karabiner sends, open **Karabiner-EventViewer** and press keys: it shows them *after* remapping.
 
   On the Ubuntu spares, **keyd** gives you the Caps Lock part (tap = Esc, hold = Ctrl, Caps+h/j/k/l = arrows) ([chapter 14](14-spare-linux.md#keyboard-caps-lock-as-on-the-m2)).
-- **Hammerspoon** runs small Lua scripts that automate macOS. Yours shows a green bar while Korean input is active, and switches to English when you press `Esc` in Vim. Config: `home/dot_hammerspoon/` (lane 1). Reload it from its menu-bar icon → Reload Config.
+- **Hammerspoon** runs small Lua scripts that automate macOS. Yours shows a green bar while Korean input is active, switches to English when you press `Esc` in Vim, and runs your launcher (below). Config: `home/dot_hammerspoon/` (lane 1): after `chezmoi apply`, reload it from its menu-bar icon → Reload Config, or with the launcher's "Reload Hammerspoon".
+
+### The launcher: Alt+Space
+
+Your own small Spotlight or Raycast. Press **`Alt+Space`** in any app, type a few letters, press **Enter**; **Esc** closes it.
+
+- **What's in it:** every app in `/Applications`, `~/Applications` and macOS's own app folders (the same ones the terminal's `apps` picker lists), plus a few commands: **New Rex window**, **Open Dotfiles in Rex**, **Lock screen** and **Reload Hammerspoon**. Picking an app that's already open switches to it.
+- **Typing:** letters in order, like fzf: `vsc` finds Visual Studio Code, `chr` Google Chrome. A whole word or the start of a name ranks first. What you picked most recently comes first, both before you type and among equally good matches.
+- **Korean input:** typing in the launcher is always in English; your input source comes back when it closes.
+- **Adding a command:** copy a row in the `COMMANDS` table at the top of `home/dot_hammerspoon/modules/launcher.lua` (a title, a short description, extra words to find it by, and what it runs), then `chezmoi apply` and reload Hammerspoon.
+- **If `Alt+Space` does nothing**, another app has Secure Input on, usually a focused password field: the launcher can't see keys while it is, the same as AeroSpace. See [When it breaks](#when-it-breaks) above.
 
 ## Tailscale + Ovis: your agents on your phone
 
