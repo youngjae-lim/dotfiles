@@ -150,8 +150,9 @@ after-startup-command = [
 Your own small Spotlight or Raycast. Press **`Alt+Space`** in any app, type a few letters, press **Enter**; **Esc** closes it.
 
 - **What's in it:** every app in `/Applications`, `~/Applications` and macOS's own app folders (the same ones the terminal's `apps` picker lists), plus a few commands: **New Rex window**, **Open Dotfiles in Rex**, **Lock screen** and **Reload Hammerspoon**. Picking an app that's already open switches to it.
-- **Typing:** letters in order, like fzf: `vsc` finds Visual Studio Code, `chr` Google Chrome. A whole word or the start of a name ranks first. What you picked most recently comes first, both before you type and among equally good matches.
+- **Typing:** letters in order, like fzf: `vsc` finds Visual Studio Code, `chr` Google Chrome, and the letters that matched light up in amber. The start of a name ranks first, then the start of a word, then initials (`am` → Activity Monitor), then letters anywhere. What you picked most recently comes first, both before you type and among equally good matches. Each row says whether it's an **Application** (and its folder) or a **Command**.
 - **Korean input:** typing in the launcher is always in English; your input source comes back when it closes.
+- **Changing the look:** the `STYLE` table near the top of `launcher.lua` holds the width, number of rows, fonts, sizes and colours (for Rex's font, set `font` and `bold` to `IosevkaCharonMono-Regular` and `IosevkaCharonMono-Bold`). Then `chezmoi apply` and reload Hammerspoon.
 - **Adding a command:** copy a row in the `COMMANDS` table at the top of `home/dot_hammerspoon/modules/launcher.lua` (a title, a short description, extra words to find it by, and what it runs), then `chezmoi apply` and reload Hammerspoon.
 - **If `Alt+Space` does nothing**, another app has Secure Input on, usually a focused password field: the launcher can't see keys while it is, the same as AeroSpace. See [When it breaks](#when-it-breaks) above.
 
